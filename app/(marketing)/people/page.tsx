@@ -1,15 +1,14 @@
-import type { Metadata } from "next";
 import PeopleHubClient from "@/components/people/PeopleHubClient";
 import { loadPeopleHubData } from "@/lib/server/loadPeopleHubData";
 import { loadAllFestivals } from "@/lib/server/loadFestivalsCalendar";
-import { siteConfig } from "@/lib/seo/site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: `People · Cultures & Languages · ${siteConfig.name}`,
+export const metadata = buildPageMetadata({
+  title: "People",
   description:
-    "89 documented Nigerian cultural groups across 436 LGA areas, four culture spotlights, and the languages recorded in each state — with confidence ratings where homelands are contested.",
-  alternates: { canonical: "/people" },
-};
+    "96 documented cultural homelands on the map, four culture spotlights, and the languages recorded in each state — with confidence ratings where homelands are contested.",
+  path: "/people",
+});
 
 export default function PeopleHubPage() {
   const data = loadPeopleHubData();

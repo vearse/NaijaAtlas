@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ShortenShareButton from "@/components/links/ShortenShareButton";
 
 export default function ShareScenarioModal({
   open,
@@ -87,21 +88,24 @@ export default function ShareScenarioModal({
             aria-label="Scenario link"
           />
 
-          <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="rounded-xl border border-border-subtle px-3 py-2 text-sm font-semibold text-text-secondary hover:bg-slate-50"
-            >
-              Close
-            </button>
-            <button
-              type="button"
-              onClick={() => void copyLink()}
-              className="rounded-xl bg-primary-container px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary"
-            >
-              {copied ? "Link copied" : "Copy link"}
-            </button>
+          <div className="mt-4 space-y-3">
+            <ShortenShareButton path={url} label="Election speculation" />
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-xl border border-border-subtle px-3 py-2 text-sm font-semibold text-text-secondary hover:bg-slate-50"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => void copyLink()}
+                className="rounded-xl bg-primary-container px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary"
+              >
+                {copied ? "Link copied" : "Copy link"}
+              </button>
+            </div>
           </div>
         </div>
       </div>

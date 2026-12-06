@@ -13,20 +13,21 @@ import { todayKey } from "@/lib/learn/rng";
 
 const ELECTION_DATE = new Date(GENERAL_ELECTION_DATE_MS);
 
+function countdownParts(target: Date, now = Date.now()) {
+  const diff = Math.max(0, target.getTime() - now);
+  return {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff / 3600000) % 24),
+    mins: Math.floor((diff / 60000) % 60),
+    secs: Math.floor((diff / 1000) % 60),
+  };
+}
+
 function useCountdown(target: Date) {
-  const [parts, setParts] = useState({ days: 0, hours: 0, mins: 0, secs: 0 });
+  const [parts, setParts] = useState(() => countdownParts(target));
 
   useEffect(() => {
-    const tick = () => {
-      const diff = Math.max(0, target.getTime() - Date.now());
-      setParts({
-        days: Math.floor(diff / 86400000),
-        hours: Math.floor((diff / 3600000) % 24),
-        mins: Math.floor((diff / 60000) % 60),
-        secs: Math.floor((diff / 1000) % 60),
-      });
-    };
-    tick();
+    const tick = () => setParts(countdownParts(target));
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [target]);
@@ -108,7 +109,7 @@ export default function LiveNowStrip({
           href="/civic"
           className="inline-flex items-center justify-between w-full pt-2 text-label-md text-primary hover:text-primary-container font-semibold transition-colors"
         >
-          <span>View candidates &amp; ballot specs</span>
+          <span>View candidates &amp; election calendar</span>
           <IconArrow />
         </Link>
       </div>

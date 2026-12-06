@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { HUB_NAV, type HubNavId } from "@/lib/navigation/hubNav";
 import NaijaAtlasMark from "@/components/brand/NaijaAtlasMark";
+import HeaderAccountCta from "@/components/auth/HeaderAccountCta";
 import {
   IconClose,
   IconExplore,
@@ -22,6 +23,7 @@ type Props = {
 };
 
 const SECTION_MAP_HREF: Record<HubNavId, string> = {
+  places: "/places/map",
   land: "/places/map",
   people: "/people/map",
   travel: "/travel/map",
@@ -84,7 +86,7 @@ export default function HubHeader({
             {primaryCta && (
               <Link
                 href={primaryCta.href}
-                className="hidden sm:inline-flex items-center gap-2 bg-primary-container hover:bg-[#006d40] text-white text-label-md px-3.5 py-2 rounded-lg shadow-sm active:scale-95 transition-colors"
+                className="hidden lg:inline-flex items-center gap-2 border border-border-subtle bg-white text-text-secondary hover:text-primary text-label-md px-3.5 py-2 rounded-lg shadow-sm active:scale-95 transition-colors"
               >
                 {primaryCta.icon === "vote" ? (
                   <IconVote className="w-4 h-4" />
@@ -94,6 +96,7 @@ export default function HubHeader({
                 {primaryCta.label}
               </Link>
             )}
+            <HeaderAccountCta variant="solid" />
             <button
               type="button"
               aria-label="Menu"
@@ -141,9 +144,13 @@ export default function HubHeader({
                 {item.label}
               </Link>
             ))}
+            <HeaderAccountCta
+              variant="solid"
+              className="!inline-flex w-full justify-center rounded-lg"
+            />
             <Link
               href={active ? SECTION_MAP_HREF[active] : "/explore"}
-              className="mt-4 text-center bg-primary-container text-white py-3 rounded-lg text-label-md"
+              className="mt-2 text-center bg-primary-container text-white py-3 rounded-lg text-label-md"
               onClick={() => setMenuOpen(false)}
             >
               Open the map

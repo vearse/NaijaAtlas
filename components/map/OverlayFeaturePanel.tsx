@@ -6,6 +6,7 @@ import { focusFromFeature } from "@/lib/map/overlayFocus";
 import WikiDeepDiveLink from "@/components/map/WikiDeepDiveLink";
 import GetDirectionsButton from "@/components/directions/GetDirectionsButton";
 import ViewOnMapButton from "@/components/map/ViewOnMapButton";
+import SaveButton from "@/components/saves/SaveButton";
 import {
   resolveCoverageStateIds,
   shouldOfferViewOnMap,
@@ -508,6 +509,26 @@ export default function OverlayFeaturePanel({
               {[text(props.nickname), siteName].filter(truthy).join(" · ")}
             </p>
           ) : null}
+          {(layerId === "resources" ||
+            layerId === "cities" ||
+            layerId === "landforms" ||
+            layerId === "lakes") && (
+            <div className="mt-3">
+              <SaveButton
+                kind={
+                  layerId === "resources"
+                    ? "resources"
+                    : layerId === "cities"
+                      ? "place"
+                      : "other"
+                }
+                entityId={featureMapId}
+                title={name}
+                href={`/explore?focus=${encodeURIComponent(`${layerId}:${featureMapId}`)}`}
+                details={{ layerId, resourceId, stateName: text(props.stateName) }}
+              />
+            </div>
+          )}
           <div className="mt-2 flex flex-wrap gap-1.5">
             {tourCat && (
               <span

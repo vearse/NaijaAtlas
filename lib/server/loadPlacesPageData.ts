@@ -76,13 +76,15 @@ export type PlacesCompareMetric = {
   note: string;
   /** `higher` marks the larger value as the better one (the design's medal). */
   direction: "higher" | "lower";
-  format: "naira" | "compact" | "count" | "int" | "percent";
+  format: "naira" | "compact" | "count" | "int" | "percent" | "year" | "rank";
   unit?: string;
   values: Record<string, number | null>;
   /** 1-based rank per state id; ties share a rank. */
   ranks: Record<string, number>;
   /** Value of the median state, used for the "vs median" line. */
   median: number | null;
+  /** When false, the compare row hides the median delta (years, ranks). */
+  showVsMedian: boolean;
 };
 
 export type PlacesCompareGroup = {
@@ -344,7 +346,7 @@ function buildCountryOverview(
     {
       label: "Literacy rate",
       value: text(d.literacyRate) ? `${text(d.literacyRate)}%` : "—",
-      note: "Adult literacy rate",
+      note: "Median across reporting states (2021), not a national average",
       tone: "lime",
     },
     {
@@ -800,7 +802,8 @@ function buildCompareGroups(
     unit: string | undefined,
     direction: "higher" | "lower",
     values: Record<string, number | null>,
-    allValues: number[]
+    allValues: number[],
+    showVsMedian = true
   ): PlacesCompareMetric => ({
     key,
     label,
@@ -811,6 +814,7 @@ function buildCompareGroups(
     values,
     ranks: rankValues(values, direction),
     median: median(allValues),
+    showVsMedian,
   });
 
   return [
@@ -860,14 +864,14 @@ function buildCompareGroups(
           presentValues((s) => s.pollingUnitCount)
         ),
         metric(
-          "houseSeats",
+          "stateAssemblySeats",
           "House of Assembly seats",
           "State legislature, 2023–2027",
           "int",
           undefined,
           "higher",
-          byState(numeric(governance, "houseSeats")),
-          presentValues(numeric(governance, "houseSeats"))
+          byState(numeric(governance, "stateAssemblySeats")),
+          presentValues(numeric(governance, "stateAssemblySeats"))
         ),
         metric(
           "senators",
@@ -919,12 +923,13 @@ function buildCompareGroups(
         metric(
           "nationalPopRank",
           "National population rank",
-          "Position among the 36 states, 2023",
-          "int",
+          "Rank among 36 states + FCT, 2023 projection",
+          "rank",
           undefined,
           "lower",
           byState(numeric(geography, "nationalPopRank")),
-          presentValues(numeric(geography, "nationalPopRank"))
+          presentValues(numeric(geography, "nationalPopRank")),
+          false
         ),
         metric(
           "population2006",
@@ -949,7 +954,7 @@ function buildCompareGroups(
         metric(
           "primaryEnrollment",
           "Primary net enrolment",
-          "Share of primary-age children enrolled, 2021",
+          "UNESCO / NBS 2021; values above 100% capped at source quirks",
           "percent",
           undefined,
           "higher",
@@ -977,11 +982,12 @@ function buildCompareGroups(
           "yearCreated",
           "Year established",
           "State creation or merger",
-          "int",
+          "year",
           undefined,
           "lower",
           byState(numeric(general, "yearCreated")),
-          presentValues(numeric(general, "yearCreated"))
+          presentValues(numeric(general, "yearCreated")),
+          false
         ),
         metric(
           "houseReps",

@@ -235,22 +235,40 @@ export default function QuizSetup({
 
           {!mode.daily ? (
             <div>
-              <p className="mb-2 text-label-caps uppercase text-text-muted">Difficulty</p>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-label-caps uppercase text-text-muted">Difficulty</p>
+                <p className="text-[11px] font-semibold text-amber-800">
+                  Hard = prestige leaderboard · 2× pts
+                </p>
+              </div>
               <div className="grid grid-cols-3 gap-2">
-                {DIFFICULTIES.map((d) => (
-                  <button
-                    key={d.id}
-                    type="button"
-                    aria-pressed={config.difficulty === d.id}
-                    onClick={() => set({ difficulty: d.id })}
-                    className={`rounded-xl border px-2 py-2 text-left transition-colors ${
-                      config.difficulty === d.id ? "border-primary-container bg-emerald-50" : "border-border-subtle bg-white hover:bg-slate-50"
-                    }`}
-                  >
-                    <span className="block text-sm font-bold text-text-primary">{d.label}</span>
-                    <span className="block text-[11px] leading-tight text-text-muted">{d.detail}</span>
-                  </button>
-                ))}
+                {DIFFICULTIES.map((d) => {
+                  const selected = config.difficulty === d.id;
+                  const isHard = d.id === "hard";
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => set({ difficulty: d.id })}
+                      className={`rounded-xl border px-2 py-2 text-left transition-colors ${
+                        selected && isHard
+                          ? "border-amber-500 bg-amber-50 ring-1 ring-amber-300"
+                          : selected
+                            ? "border-primary-container bg-emerald-50"
+                            : isHard
+                              ? "border-amber-200 bg-amber-50/50 hover:border-amber-400"
+                              : "border-border-subtle bg-white hover:bg-slate-50"
+                      }`}
+                    >
+                      <span className={`block text-sm font-bold ${isHard ? "text-amber-900" : "text-text-primary"}`}>
+                        {d.label}
+                        {isHard ? " ★" : ""}
+                      </span>
+                      <span className="block text-[11px] leading-tight text-text-muted">{d.detail}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           ) : (

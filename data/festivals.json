@@ -15,10 +15,10 @@
   {
     "id": "argungu-fishing",
     "name": "Argungu Fishing & Cultural Festival",
-    "month": "SEP",
-    "window": "September",
-    "startDay": 2,
-    "endDay": 7,
+    "month": "FEB",
+    "window": "February",
+    "startDay": 28,
+    "endDay": 3,
     "stateName": "Kebbi",
     "venue": "Matan Fada River, Argungu",
     "category": "Heritage & Sport",
@@ -84,11 +84,11 @@
     "window": "November",
     "startDay": 17,
     "endDay": 17,
-    "stateName": "Kaduna",
-    "venue": "Zaria, Kaduna State",
+    "stateName": "Anambra",
+    "venue": "Onitsha, Anambra State",
     "category": "History & Commemoration",
     "tone": "slate",
-    "summary": "Fixed-date commemoration of Nnamdi Azikiwe at Zik's mausoleum in Zaria."
+    "summary": "Commemoration at Nnamdi Azikiwe's mausoleum in Onitsha, Anambra State."
   },
   {
     "id": "eyo-festival",
@@ -136,11 +136,11 @@
     "window": "June",
     "startDay": 13,
     "endDay": 13,
-    "stateName": "Delta",
-    "venue": "Aguleri, Delta State",
+    "stateName": "Anambra",
+    "venue": "Aguleri, Anambra State",
     "category": "Heritage & Ritual",
     "tone": "slate",
-    "summary": "Ijaw fishing and masquerade festival on the Niger Delta waterways."
+    "summary": "Igbo annual festival at Aguleri on the Anambra River floodplain."
   },
   {
     "id": "sukur-ceremony",

@@ -5,8 +5,10 @@ import type {
   QuizZoneFacts,
 } from "@/lib/learn/factBase";
 import { pick, shuffle, type Rng } from "@/lib/learn/rng";
+import { CONTENT_GENERATORS } from "@/lib/learn/contentGenerators";
+import { TRIVIA_ITEMS } from "@/lib/learn/triviaBank";
 
-export type QuizTopic = "nigeria" | "state" | "lga";
+export type QuizTopic = "nigeria" | "state" | "lga" | "history" | "politics" | "civic";
 export type QuizQuestionKind = "choice" | "map-state" | "map-lga";
 export type QuizDifficulty = "easy" | "standard" | "hard";
 
@@ -994,7 +996,51 @@ const LGA: QuestionGenerator[] = [
   },
 ];
 
-export const QUESTION_GENERATORS: QuestionGenerator[] = [...NIGERIA, ...STATE, ...LGA];
+const BANK = TRIVIA_ITEMS.map((item) => ({
+  ...item,
+  group:
+    item.topic === "history" ? "trivia-history" : item.topic === "politics" ? "trivia-politics" : "trivia-civic",
+}));
+
+const BANK_GROUPS: { id: string; topic: QuizTopic; label: string }[] = [
+  { id: "trivia-history", topic: "history", label: "History desk" },
+  { id: "trivia-politics", topic: "politics", label: "Politics desk" },
+  { id: "trivia-civic", topic: "civic", label: "Civic desk" },
+];
+
+const TRIVIA: QuestionGenerator[] = BANK_GROUPS.map((group) => ({
+  id: group.id,
+  label: group.label,
+  topic: group.topic,
+  kind: "choice" as const,
+  subjects: () => BANK.filter((item) => item.group === group.id).map((item) => item.id),
+  build: (id, ctx) => {
+    const item = BANK.find((row) => row.id === id && row.group === group.id);
+    if (!item) return null;
+    const options = [item.answer, ...item.wrong];
+    if (new Set(options).size < 4) return null;
+    return {
+      prompt: item.prompt,
+      options: shuffle(ctx.rng, options).map((label) => ({
+        id: label,
+        label,
+      })),
+      answerId: item.answer,
+      answerLabel: item.answer,
+      hint: item.hint,
+      explanation: item.explanation,
+      learnMoreHref: item.href,
+    };
+  },
+}));
+
+export const QUESTION_GENERATORS: QuestionGenerator[] = [
+  ...NIGERIA,
+  ...STATE,
+  ...LGA,
+  ...TRIVIA,
+  ...CONTENT_GENERATORS,
+];
 
 const GENERATOR_BY_ID = new Map(QUESTION_GENERATORS.map((g) => [g.id, g]));
 
@@ -1072,4 +1118,8 @@ export function buildQuizSession(
 
 export function generatorLabel(id: string): string {
   return GENERATOR_BY_ID.get(id)?.label ?? id;
+}
+
+export function getQuestionGenerator(id: string): QuestionGenerator | undefined {
+  return GENERATOR_BY_ID.get(id);
 }

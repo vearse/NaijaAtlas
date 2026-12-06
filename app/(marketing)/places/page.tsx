@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import PlacesHubClient from "@/components/places/PlacesHubClient";
 import { loadPlacesDirectoryData } from "@/lib/server/loadPlacesPageData";
 import { loadExplorerPageData } from "@/lib/server/loadExplorerPageData";
-import { siteConfig } from "@/lib/seo/site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: `Places · ${siteConfig.name}`,
+export const metadata = buildPageMetadata({
+  title: "Places",
   description:
     "Directory of Nigeria's states and LGAs — capitals, zones, polling units, and state profiles.",
-};
+  path: "/places",
+});
 
 export default function PlacesPage() {
   const directory = loadPlacesDirectoryData();

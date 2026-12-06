@@ -10,6 +10,7 @@ import HubBreadcrumb from "@/components/hub/HubBreadcrumb";
 import MapWorkspaceCard from "@/components/hub/MapWorkspaceCard";
 import NigeriaStateMap, { type NigeriaStateMapEntry } from "@/components/places/NigeriaStateMap";
 import RecentResults from "@/components/learn/RecentResults";
+import LeaderboardHallPanel from "@/components/learn/LeaderboardHallPanel";
 import { QUIZ_MODES, type QuizMode } from "@/lib/learn/quizModes";
 import { levelFromXp, useLearnProgress } from "@/lib/learn/progress";
 import { todayKey } from "@/lib/learn/rng";
@@ -20,7 +21,9 @@ const FILTERS = [
   { id: "all", label: "All games" },
   { id: "map", label: "Map hunts" },
   { id: "geography", label: "Geography" },
-  { id: "civic", label: "Nigeria overview" },
+  { id: "civic", label: "Civic" },
+  { id: "history", label: "History" },
+  { id: "politics", label: "Politics" },
   { id: "arcade", label: "Arcade" },
 ] as const;
 
@@ -224,6 +227,10 @@ export default function LearnHubClient({
           </div>
         </section>
 
+        <section className="mt-16" id="leaderboard">
+          <LeaderboardHallPanel limit={8} compact />
+        </section>
+
         <section className="mt-16" id="quizzes">
           <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-5 md:flex-row md:items-end">
             <div>
@@ -271,8 +278,8 @@ export default function LearnHubClient({
         </section>
 
         <div className="mt-14 rounded-xl border border-border-subtle bg-slate-100/70 px-6 py-4 text-center text-xs text-text-muted">
-          Questions are generated from the NaijaAtlas registry (UN SALB boundaries, NPC/NBS figures, state & LGA profiles). Progress is
-          saved on this device.
+          Questions are generated from the NaijaAtlas registry (UN SALB boundaries, NPC/NBS figures, state & LGA profiles). Device
+          progress stays in this browser; signed-in scores sync to the public leaderboard.
         </div>
       </main>
 

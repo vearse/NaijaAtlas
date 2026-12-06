@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import PostHogProvider from "@/components/PostHogProvider";
@@ -6,6 +7,9 @@ import PwaRegister from "@/components/PwaRegister";
 import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 import WikipediaReaderModal from "@/components/map/WikipediaReaderModal";
 import JsonLd from "@/components/seo/JsonLd";
+import { AuthProvider } from "@/components/auth/AuthProvider";
+import PendingRunClaimer from "@/components/auth/PendingRunClaimer";
+import AuthQueryOpener from "@/components/auth/AuthQueryOpener";
 import { buildRootJsonLd } from "@/lib/seo/jsonLd";
 import { defaultTitle, siteConfig } from "@/lib/seo/site";
 
@@ -53,7 +57,6 @@ export const metadata: Metadata = {
     type: "website",
     locale,
     siteName: name,
-    url,
     images: [
       {
         url: "/opengraph-image",
@@ -82,9 +85,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: "/",
   },
   other: {
     "geo.region": "NG",
@@ -116,10 +116,16 @@ export default function RootLayout({
             process.env.NEXT_PUBLIC_POSTHOG_HOST ?? process.env.POSTHOG_HOST
           }
         >
-          <PwaRegister />
-          <PwaInstallPrompt />
-          {children}
-          <WikipediaReaderModal />
+          <AuthProvider>
+            <PwaRegister />
+            <PwaInstallPrompt />
+            <Suspense fallback={null}>
+              <AuthQueryOpener />
+            </Suspense>
+            <PendingRunClaimer />
+            {children}
+            <WikipediaReaderModal />
+          </AuthProvider>
         </PostHogProvider>
       </body>
     </html>

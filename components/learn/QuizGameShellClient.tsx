@@ -21,6 +21,8 @@ import {
   type QuizModeId,
 } from "@/lib/learn/quizModes";
 import { createRng, todayKey } from "@/lib/learn/rng";
+import { useSession } from "@/lib/auth/client";
+import { savePendingRun } from "@/lib/learn/pendingRun";
 import { recordRun, setMuted, useLearnProgress } from "@/lib/learn/progress";
 import { playSfx } from "@/lib/learn/sfx";
 import QuizSetup from "@/components/learn/quiz/QuizSetup";
@@ -42,13 +44,15 @@ function readConfig(params: URLSearchParams): QuizConfig {
   const diff = params.get("diff") as QuizDifficulty | null;
   const len = Number(params.get("len"));
   const topics = (params.get("topics")?.split(",") ?? []).filter((t): t is QuizTopic =>
-    ["nigeria", "state", "lga"].includes(t)
+    ["nigeria", "state", "lga", "history", "politics", "civic"].includes(t)
   );
   return {
     modeId: mode.id,
     length: [5, 10, 15, 20].includes(len) ? len : mode.defaultLength,
     difficulty: DIFFICULTIES.some((d) => d.id === diff) ? diff! : "standard",
-    topics: topics.length ? topics : ["nigeria", "state", "lga"],
+    topics: topics.length
+      ? topics
+      : ["nigeria", "state", "lga", "history", "politics", "civic"],
     stateId: params.get("state"),
   };
 }
@@ -59,7 +63,7 @@ function writeConfig(c: QuizConfig) {
   if (c.stateId) p.set("state", c.stateId);
   p.set("diff", c.difficulty);
   if (c.length <= 20) p.set("len", String(c.length));
-  if (c.topics.length < 3) p.set("topics", c.topics.join(","));
+  if (c.topics.length < 6) p.set("topics", c.topics.join(","));
   window.history.replaceState(null, "", `/learn/play?${p}`);
 }
 
@@ -71,6 +75,7 @@ export default function QuizGameShellClient({ fb }: { fb: QuizFactBase }) {
   const lgaById = useMemo(() => new Map(fb.lgas.map((l) => [l.id, l])), [fb.lgas]);
   const progress = useLearnProgress();
   const muted = progress.muted;
+  const { data: session } = useSession();
 
   const [config, setConfig] = useState<QuizConfig>(() => readConfig(new URLSearchParams(searchParams.toString())));
   const mode = getQuizMode(config.modeId);
@@ -97,7 +102,9 @@ export default function QuizGameShellClient({ fb }: { fb: QuizFactBase }) {
     { confetti: null, pop: null, popValue: null, shake: 0, combo: null }
   );
   const [result, setResult] = useState<{ xp: number; newBest: boolean } | null>(null);
+  const [boardReload, setBoardReload] = useState(0);
   const qStart = useRef(0);
+  const runStart = useRef(0);
   const finished = useRef(false);
   const fxN = useRef(0);
 
@@ -152,8 +159,48 @@ export default function QuizGameShellClient({ fb }: { fb: QuizFactBase }) {
       setResult({ xp, newBest });
       playSfx("finish", muted);
       setPhase("results");
+
+      const difficulty = mode.daily ? "standard" : config.difficulty;
+      const timeMs = Math.max(
+        0,
+        Math.round(performance.now() - (runStart.current || performance.now()))
+      );
+      const picks = finalLog.map((l) => ({
+        key: l.question.key,
+        pickedId: l.pickedId,
+      }));
+      const payload = {
+        modeId: mode.id,
+        difficulty,
+        picks,
+        timeMs,
+        bestStreak: finalBestStreak,
+        score: finalScore,
+      };
+
+      const postRun = () =>
+        fetch("/api/learn/runs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+      if (session?.user) {
+        void postRun()
+          .catch(() => postRun())
+          .finally(() => setBoardReload((n) => n + 1));
+      } else {
+        savePendingRun({
+          modeId: mode.id,
+          difficulty,
+          picks,
+          timeMs,
+          bestStreak: finalBestStreak,
+          savedAt: Date.now(),
+        });
+      }
     },
-    [mode, muted]
+    [mode, muted, config.difficulty, session?.user]
   );
 
   useEffect(() => {
@@ -340,6 +387,7 @@ export default function QuizGameShellClient({ fb }: { fb: QuizFactBase }) {
           xp={result.xp}
           bestStreak={bestStreak}
           newBest={result.newBest}
+          boardReload={boardReload}
           onReplay={() => {
             if (mode.daily) updateConfig({ ...config, modeId: "classic" as QuizModeId, length: 10 });
             setQuestions([]);
@@ -361,7 +409,10 @@ export default function QuizGameShellClient({ fb }: { fb: QuizFactBase }) {
         {questions.length ? (
           <StartCountdown
             onTick={(n) => playSfx(n > 0 ? "tick" : "start", muted)}
-            onDone={() => setPhase("play")}
+            onDone={() => {
+              runStart.current = performance.now();
+              setPhase("play");
+            }}
           />
         ) : null}
         {questions.length === 0 ? <p className="p-8 text-center text-text-muted">Building your quiz…</p> : null}

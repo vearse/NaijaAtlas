@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import CivicHubClient from "@/components/civic/CivicHubClient";
 import { loadCivicHubData } from "@/lib/server/loadCivicHubData";
-import { siteConfig } from "@/lib/seo/site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: `Civic Intelligence · Elections · ${siteConfig.name}`,
+export const metadata = buildPageMetadata({
+  title: "Civic",
   description:
     "Find your polling unit, the INEC 2027 candidate roster for every senate and House race, your representatives, and focused election and security maps.",
-  alternates: { canonical: "/civic" },
-};
+  path: "/civic",
+});
 
 export default function CivicHubPage() {
   const data = loadCivicHubData();

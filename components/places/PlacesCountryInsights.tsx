@@ -224,7 +224,7 @@ export default function PlacesCountryInsights({
     const econCat = getCategories(compareBundle, "state").find(
       (c) => c.id === "economy"
     );
-    const period = econCat ? defaultPeriodForCategory(econCat) : "2023";
+    const period = econCat ? defaultPeriodForCategory(econCat) : "2024";
     const econData = getCategoryData(
       compareBundle,
       "state",

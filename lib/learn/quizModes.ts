@@ -12,6 +12,9 @@ export const ALL_TOPICS: { id: QuizTopic; label: string; emoji: string }[] = [
   { id: "nigeria", label: "Nigeria overview", emoji: "🇳🇬" },
   { id: "state", label: "States", emoji: "🗺️" },
   { id: "lga", label: "LGAs", emoji: "🏘️" },
+  { id: "history", label: "History", emoji: "📜" },
+  { id: "politics", label: "Politics", emoji: "🗳️" },
+  { id: "civic", label: "Civic", emoji: "🏛️" },
 ];
 
 export const DIFFICULTIES: { id: QuizDifficulty; label: string; detail: string; seconds: number | null; multiplier: number }[] = [
@@ -37,6 +40,9 @@ export type QuizModeId =
   | "zones"
   | "lga-master"
   | "nigeria"
+  | "history"
+  | "politics"
+  | "civic"
   | "blitz"
   | "survival"
   | "daily";
@@ -47,7 +53,7 @@ export type QuizMode = {
   tagline: string;
   description: string;
   emoji: string;
-  category: "geography" | "civic" | "map" | "arcade";
+  category: "geography" | "civic" | "map" | "arcade" | "history" | "politics";
   filter: QuestionFilter;
   defaultLength: number;
   /** Whole-game countdown in seconds (blitz). */
@@ -69,7 +75,7 @@ export const QUIZ_MODES: QuizMode[] = [
     id: "classic",
     title: "Classic mix",
     tagline: "A bit of everything",
-    description: "Country facts, state capitals, slogans and LGAs — choose your topics.",
+    description: "States, LGAs, history, elections and civic facts — choose your topics.",
     emoji: "🎯",
     category: "geography",
     filter: { kinds: ["choice", "map-state"] },
@@ -155,13 +161,46 @@ export const QUIZ_MODES: QuizMode[] = [
     defaultLength: 10,
   },
   {
+    id: "history",
+    title: "History",
+    tagline: "How Nigeria got here",
+    description: "Independence, the republic, the civil war, the railway, writers, and the 1979, 1983 and 1993 presidential results.",
+    emoji: "📜",
+    category: "history",
+    filter: { topics: ["history"] },
+    defaultLength: 10,
+  },
+  {
+    id: "politics",
+    title: "Politics & elections",
+    tagline: "Votes that shaped the republic",
+    description: "Presidential winners, running mates, state results, governors and deputies, drawn from the atlas election files.",
+    emoji: "🗳️",
+    category: "politics",
+    filter: { topics: ["politics"] },
+    defaultLength: 10,
+  },
+  {
+    id: "civic",
+    title: "Civic desk",
+    tagline: "How the republic works",
+    description: "Senators, House seats, the voters' register and party names from the atlas, plus the constitution desk.",
+    emoji: "🏛️",
+    category: "civic",
+    filter: { topics: ["civic"] },
+    defaultLength: 10,
+  },
+  {
     id: "blitz",
     title: "60-second blitz",
     tagline: "Beat the clock",
     description: "As many as you can in a minute. Speed and combos multiply your score.",
     emoji: "⚡",
     category: "arcade",
-    filter: { kinds: ["choice"], topics: ["nigeria", "state"] },
+    filter: {
+      kinds: ["choice"],
+      topics: ["nigeria", "state", "history", "politics", "civic"],
+    },
     defaultLength: 60,
     gameSeconds: 60,
     endless: true,

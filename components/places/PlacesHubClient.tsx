@@ -420,7 +420,9 @@ function MetricRow({
       <div className="mt-2 grid grid-cols-3 gap-2 sm:gap-4">
         {ids.map((id) => {
           const value = metric.values[id] ?? null;
-          const vs = formatVsMedian(value, metric.median);
+          const vs = formatVsMedian(value, metric.median, {
+            enabled: metric.showVsMedian,
+          });
           const isBest = best?.id === id;
           return (
             <div
@@ -580,7 +582,7 @@ function PlacesHubCompare({
             </p>
           </div>
           <Link
-            href="/economy/map"
+            href="/places/map"
             className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle px-3.5 py-2 text-label-md font-bold text-text-secondary hover:bg-slate-50"
           >
             <IconMap />
@@ -887,7 +889,7 @@ function MapCta({ landFeatures }: { landFeatures: PlacesLandFeature[] }) {
               Take it further
             </span>
             <h2 className="font-landing-display text-headline-xl text-text-primary">
-              Put all 37 states on one canvas
+              Put all 36 states and the FCT on one canvas
             </h2>
             <p className="text-body-md text-text-secondary mt-2 max-w-xl">
               Open the explorer to move between the political, economic and
@@ -1005,7 +1007,10 @@ export default function PlacesHubClient({
 
   return (
     <HubShell canvas="white">
-      <HubHeader primaryCta={{ label: "Places map", href: "/places/map" }} />
+      <HubHeader
+        active="places"
+        primaryCta={{ label: "Places map", href: "/places/map" }}
+      />
       <PlacesSectionBar />
 
       <PlacesHero

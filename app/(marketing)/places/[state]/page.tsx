@@ -6,7 +6,7 @@ import {
   loadStateProfileData,
 } from "@/lib/server/loadPlacesPageData";
 import { loadStateLgaSvg } from "@/lib/server/stateLgaSvg";
-import { siteConfig } from "@/lib/seo/site";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 type PageProps = { params: Promise<{ state: string }> };
 
@@ -17,11 +17,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { state: slug } = await params;
   const profile = loadStateProfileData(slug);
-  if (!profile) return { title: `Places · ${siteConfig.name}` };
-  return {
-    title: `${profile.state.name} · Places · ${siteConfig.name}`,
+  if (!profile) {
+    return buildPageMetadata({
+      title: "Places",
+      path: "/places",
+    });
+  }
+  return buildPageMetadata({
+    title: profile.state.name,
     description: profile.content.description.slice(0, 160),
-  };
+    path: `/places/${slug}`,
+  });
 }
 
 export default async function StatePlacesPage({ params }: PageProps) {

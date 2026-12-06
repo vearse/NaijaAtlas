@@ -4,7 +4,14 @@
  * client components.
  */
 
-export type CompactFormat = "naira" | "compact" | "count" | "int" | "percent";
+export type CompactFormat =
+  | "naira"
+  | "compact"
+  | "count"
+  | "int"
+  | "percent"
+  | "year"
+  | "rank";
 
 /** Compact population label, e.g. `21M` or `1.4M`. */
 export function formatPopulation(value: number | null): string | null {
@@ -32,6 +39,12 @@ export function formatNumber(value: number | null): string {
   return Math.round(value).toLocaleString("en-NG");
 }
 
+/** Ward counts: zero means missing data, not literally zero wards. */
+export function formatWardCount(value: number | null | undefined): string {
+  if (value == null || value === 0) return "Not available";
+  return formatNumber(value);
+}
+
 /** Renders a comparison-matrix cell for the chosen metric format. */
 export function formatCompareValue(
   value: number | null,
@@ -43,8 +56,14 @@ export function formatCompareValue(
       return formatNaira(value) ?? "—";
     case "compact":
       return formatPopulation(value) ?? "—";
-    case "percent":
-      return `${value.toFixed(1)}%`;
+    case "percent": {
+      const pct = Math.min(value, 100);
+      return `${pct.toFixed(1)}%`;
+    }
+    case "year":
+      return String(Math.round(value));
+    case "rank":
+      return `#${Math.round(value)}`;
     case "int":
     case "count":
     default:
@@ -55,8 +74,10 @@ export function formatCompareValue(
 /** Signed percentage of `value` relative to `baseline`. */
 export function formatVsMedian(
   value: number | null,
-  baseline: number | null
+  baseline: number | null,
+  options?: { enabled?: boolean }
 ): { text: string; tone: "up" | "down" | "flat" } {
+  if (options?.enabled === false) return { text: "—", tone: "flat" };
   if (value === null || !baseline) return { text: "—", tone: "flat" };
   const delta = ((value - baseline) / baseline) * 100;
   if (Math.abs(delta) < 0.5) return { text: "at the median", tone: "flat" };

@@ -332,7 +332,8 @@ export function loadPowerData(): PowerData {
   const thermalCapacityMw = totalCapacityMw - hydroCapacityMw;
   const gasCapacityMw =
     (mixByCategory.get("gas-ccgt")?.mw ?? 0) +
-    (mixByCategory.get("gas-ocgt")?.mw ?? 0);
+    (mixByCategory.get("gas-ocgt")?.mw ?? 0) +
+    (mixByCategory.get("steam")?.mw ?? 0);
 
   cache = {
     stations,

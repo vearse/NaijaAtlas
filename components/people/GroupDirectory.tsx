@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import EmptyState from "@/components/hub/EmptyState";
 import SourceNote from "@/components/hub/SourceNote";
 import StateOverviewPanel from "@/components/places/StateOverviewPanel";
+import SaveButton from "@/components/saves/SaveButton";
 import { useWikiReader } from "@/hooks/useWikiReader";
 import { sectionMapHref } from "@/lib/navigation/sectionMaps";
 import type { PeopleHubData } from "@/lib/server/loadPeopleHubData";
@@ -226,7 +227,7 @@ export default function GroupDirectory({ data }: { data: PeopleHubData }) {
                         </div>
                       )}
 
-                      <div className="mt-4 flex flex-wrap gap-3">
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
                         <button
                           type="button"
                           onClick={() => void openByName(g.name)}
@@ -244,6 +245,16 @@ export default function GroupDirectory({ data }: { data: PeopleHubData }) {
                         >
                           On map →
                         </Link>
+                        <SaveButton
+                          kind="cultural"
+                          entityId={g.id}
+                          title={g.name}
+                          href={`/people?group=${encodeURIComponent(g.id)}`}
+                          details={{
+                            stateIds: g.stateIds,
+                            confidence: g.confidence,
+                          }}
+                        />
                       </div>
                     </li>
                   ))}

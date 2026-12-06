@@ -147,10 +147,21 @@ export function loadAllFestivals(root = process.cwd()): Festival[] {
       f.stateId ?? idByName.get(f.stateName.trim().toLowerCase()) ?? undefined,
   }));
 
-  const seen = new Set<string>();
+  const seenIds = new Set<string>();
+  const seenNames = new Set<string>();
+  const normName = (name: string) =>
+    name
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .replace(/(festival|carnival|commemoration)/gi, "")
+      .trim();
+
   return [...withStateId, ...loadStateNoteFestivals(root)].filter((f) => {
-    if (seen.has(f.id)) return false;
-    seen.add(f.id);
+    if (seenIds.has(f.id)) return false;
+    const key = normName(f.name);
+    if (key && seenNames.has(key)) return false;
+    seenIds.add(f.id);
+    if (key) seenNames.add(key);
     return true;
   });
 }
@@ -166,7 +177,7 @@ export function loadStateFestivals(stateName: string, root = process.cwd()): Fes
 }
 
 export function loadFestivalsCalendar(now = new Date()): FestivalsCalendarData {
-  const events = readFestivals();
+  const events = loadAllFestivals();
   const currentMonth = now.toLocaleString("en-NG", { month: "long" }).toLowerCase();
   const currentIndex = monthIndex(currentMonth);
 

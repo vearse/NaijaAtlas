@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import NigeriaThumb from "@/components/hub/NigeriaThumb";
+import ShortenShareButton from "@/components/links/ShortenShareButton";
 import { sectionMapHref } from "@/lib/navigation/sectionMaps";
 import type { PollingUnitMatch } from "@/app/(marketing)/civic/actions";
 
@@ -92,7 +93,11 @@ export default function PollingUnitResultPanel({
     senatorialDistrictId: district?.id,
   });
 
-  const headline = `${titleCase(hit.wardName)} · ${titleCase(hit.lgaName)} LGA · ${hit.stateName} State`;
+  const stateLabel =
+    hit.stateName === "Federal Capital Territory"
+      ? hit.stateName
+      : `${hit.stateName} State`;
+  const headline = `${titleCase(hit.wardName)} · ${titleCase(hit.lgaName)} LGA · ${stateLabel}`;
   const directionsQuery = encodeURIComponent(
     `${titleCase(hit.wardName)}, ${titleCase(hit.lgaName)}, ${hit.stateName}, Nigeria`
   );
@@ -118,7 +123,7 @@ export default function PollingUnitResultPanel({
             {hit.lgaWardCount} wards in {titleCase(hit.lgaName)} LGA
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-col items-end gap-2">
           <button
             type="button"
             onClick={() => {
@@ -130,6 +135,10 @@ export default function PollingUnitResultPanel({
           >
             Share
           </button>
+          <ShortenShareButton
+            path={mapBase}
+            label={`Ward ${hit.wardName} · ${hit.lgaName}`}
+          />
         </div>
       </div>
 
@@ -242,7 +251,7 @@ export default function PollingUnitResultPanel({
             <BallotRow
               kicker="State executive"
               kickerClass="text-secondary"
-              title={`Governor · ${hit.stateName} State`}
+              title={`Governor · ${stateLabel}`}
               detail={`${hit.lgaWardCount} wards in ${titleCase(hit.lgaName)} LGA`}
               mapHref={sectionMapHref("civic/elections", {
                 stateIds: [hit.stateId],

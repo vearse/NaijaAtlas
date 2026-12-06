@@ -303,7 +303,9 @@ function CompareRow({ metric, ids }: { metric: PlacesCompareMetric; ids: string[
 }
 
 function formatMetric(metric: PlacesCompareMetric, value: number): string {
-  if (metric.format === "percent") return `${value.toFixed(1)}%`;
+  if (metric.format === "year") return String(Math.round(value));
+  if (metric.format === "rank") return `#${Math.round(value)}`;
+  if (metric.format === "percent") return `${Math.min(value, 100).toFixed(1)}%`;
   if (metric.format === "naira") {
     if (value >= 1_000_000_000_000) return `₦${(value / 1_000_000_000_000).toFixed(2)}T`;
     if (value >= 1_000_000_000) return `₦${(value / 1_000_000_000).toFixed(2)}B`;

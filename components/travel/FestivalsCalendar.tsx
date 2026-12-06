@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Festival, FestivalsCalendarData } from "@/lib/server/loadFestivalsCalendar";
 import { festivalDayRange } from "@/lib/festivals";
 import { IconMap } from "@/components/landing/icons";
+import SaveButton from "@/components/saves/SaveButton";
 import { useWikiReader } from "@/hooks/useWikiReader";
 
 const TONE_BADGE: Record<Festival["tone"], string> = {
@@ -114,6 +115,17 @@ export default function FestivalsCalendar({
                 <IconMap className="w-4 h-4" />
                 On map
               </Link>
+              <SaveButton
+                kind="travel"
+                entityId={festival.id}
+                title={festival.name}
+                href={`/travel#festivals`}
+                details={{
+                  stateName: festival.stateName,
+                  category: festival.category,
+                  venue: festival.venue,
+                }}
+              />
             </div>
           </div>
         ))}

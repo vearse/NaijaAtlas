@@ -8,13 +8,13 @@ export const siteConfig = {
     "Explore, discover, and reimagine Nigeria with data and maps. Interactive atlas of 36 states, 774 LGAs, polling units, elections, rankings, and cultural homelands.",
   /** Longer copy for Open Graph when a shorter default is not enough. */
   ogDescription:
-    "Map Nigeria's states, LGAs, and regions with Learn, Tourist, and Invest lenses. Compare metrics, open cities and landmarks on the map, and share bookmarkable URLs.",
+    "Explore Nigeria with Land, People, Travel, Civic, Economy, Data, and Learn. Compare states, open elections and rankings on the map, and share bookmarkable URLs.",
   locale: "en_NG" as const,
   language: "en-NG",
   /** Production default; override with NEXT_PUBLIC_SITE_URL in deploy env. */
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "https://naija-atlas-zeta.vercel.app",
+    "https://naija-atlas.netlify.app",
   twitterHandle: undefined as string | undefined,
   keywords: [
     "NaijaAtlas",

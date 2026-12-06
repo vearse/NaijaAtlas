@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import LandingSearch from "@/components/landing/LandingSearch";
 import HeroMapHud from "@/components/landing/HeroMapHud";
 import HeroNigeriaMap from "@/components/landing/HeroNigeriaMap";
@@ -15,10 +16,44 @@ type Props = {
 
 const IDLE_MS = 20_000;
 
+/** Two display-size lines so the hero stays the original weight. */
+const HEADLINES = [
+  {
+    lead: "Understand Nigeria.",
+    accent: "Discover every corner.",
+    href: "/explore",
+  },
+  {
+    lead: "Find opportunities.",
+    accent: "Markets, minerals, and trade.",
+    href: "/economy",
+  },
+  {
+    lead: "Where to travel.",
+    accent: "Festivals, coasts, and cities.",
+    href: "/travel",
+  },
+  {
+    lead: "Meet the people.",
+    accent: "Cultures across Nigeria.",
+    href: "/people",
+  },
+  {
+    lead: "From the creeks to the Sahel.",
+    accent: "One living map.",
+    href: "/explore",
+  },
+  {
+    lead: "See civic Nigeria.",
+    accent: "Wards, votes, and districts.",
+    href: "/civic",
+  },
+] as const;
+
 const QUICK_FILTERS = [
   { label: "Lagos", href: "/places/lagos" },
-  { label: "Osun-Osogbo Festival", href: "/travel" },
-  { label: "Kainji Lake", href: "/land" },
+  { label: "Osun-Osogbo Festival", href: "/travel#festivals" },
+  { label: "Kainji Lake", href: "/land?layer=lakes" },
   { label: "Senate districts", href: "/civic" },
 ];
 
@@ -29,6 +64,7 @@ export default function LandingHero({
 }: Props) {
   const reduceMotion = useReducedMotion();
   const [slide, setSlide] = useState(0);
+  const [line, setLine] = useState(0);
   const lastTouch = useRef(Date.now());
   const touch = () => {
     lastTouch.current = Date.now();
@@ -43,6 +79,14 @@ export default function LandingHero({
     }, 1000);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const id = window.setInterval(() => {
+      setLine((n) => (n + 1) % HEADLINES.length);
+    }, 7000);
+    return () => window.clearInterval(id);
+  }, [reduceMotion]);
 
   const fade = (delay: number) =>
     reduceMotion
@@ -67,10 +111,27 @@ export default function LandingHero({
         </motion.div>
 
         <motion.h1
-          className="font-landing-display text-display-hero-mobile md:text-display-hero text-text-primary leading-[1.08] tracking-tight"
+          className="min-h-[7.5rem] font-landing-display text-display-hero-mobile text-text-primary leading-[1.08] tracking-tight md:min-h-[10rem] md:text-display-hero"
           {...fade(0.05)}
         >
-          Understand Nigeria. Discover every corner.
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={HEADLINES[line].lead}
+              className="block"
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
+              transition={{ duration: 0.55 }}
+            >
+              <span className="block">{HEADLINES[line].lead}</span>
+              <Link
+                href={HEADLINES[line].href}
+                className="block text-primary-container hover:underline"
+              >
+                {HEADLINES[line].accent}
+              </Link>
+            </motion.span>
+          </AnimatePresence>
         </motion.h1>
 
         <motion.p

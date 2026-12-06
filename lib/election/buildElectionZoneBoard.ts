@@ -2,6 +2,7 @@ import {
   aggregatePresidentialByZone,
   formatShare,
   formatVotes,
+  stateWinnerParty,
 } from "@/lib/election/zoneAggregate";
 import type { ZoneBoardProps } from "@/components/zones/ZoneBoard";
 import type { RegionLocation, StateLocation } from "@/types/location";
@@ -10,18 +11,39 @@ import type {
   PresidentialResultsBundle,
 } from "@/types/politics";
 
-/** Editorial notes exist only for the 2023 result; other years ship clean. */
-const ZONE_NOTES_2023: Record<string, string> = {
-  "NG-NW": "Tinubu's strongest zone — swept all seven states.",
-  "NG-NE": "Atiku's only zone lead among the six.",
-  "NG-NC": "Closest three-way northern zone on the map.",
-  "NG-SE": "Obi's highest shares — all five states.",
-  "NG-SS": "Mixed south-south: Obi led four, Tinubu two.",
-  "NG-SW": "Tinubu home zone — won five of six states.",
-};
-
 function surname(candidate: PresidentialResultCandidate): string {
   return candidate.name.split(" ").filter(Boolean).pop() ?? candidate.party;
+}
+
+function zoneCaption(
+  results: PresidentialResultsBundle,
+  region: RegionLocation,
+  candidateByParty: Record<string, PresidentialResultCandidate>
+): string {
+  const byStateId = new Map(results.states.map((s) => [s.stateId, s]));
+  const wins: Record<string, number> = {};
+
+  for (const stateId of region.stateIds) {
+    const row = byStateId.get(stateId);
+    if (!row || row.percentOnly) continue;
+    const party = stateWinnerParty(row);
+    wins[party] = (wins[party] ?? 0) + 1;
+  }
+
+  const tally = Object.entries(wins)
+    .filter(([party]) => party !== "others")
+    .sort((a, b) => b[1] - a[1])
+    .map(([party, count]) => {
+      const label = candidateByParty[party]
+        ? surname(candidateByParty[party])
+        : party;
+      return `${label} ${count}`;
+    });
+
+  if (tally.length === 0) return "No published state-level totals for this zone.";
+
+  const stateWord = region.stateIds.length === 1 ? "state" : "states";
+  return `State pluralities: ${tally.join(", ")} (${region.stateIds.length} ${stateWord}).`;
 }
 
 export function buildElectionZoneBoard(
@@ -41,6 +63,7 @@ export function buildElectionZoneBoard(
     results.candidates.map((c) => [c.party, c])
   ) as Record<string, PresidentialResultCandidate>;
   const parties = results.candidates.map((c) => c.party);
+  const regionById = new Map(regions.map((r) => [r.id, r]));
 
   const leaderCounts: Record<string, number> = {};
   for (const z of zones) {
@@ -59,9 +82,6 @@ export function buildElectionZoneBoard(
   const winner = results.candidates.find(
     (c) => c.party === results.national.winner
   );
-
-  const zoneNotes =
-    results.election.year === 2023 ? ZONE_NOTES_2023 : undefined;
 
   return {
     kicker: `${results.election.year} PRESIDENTIAL ELECTION`,
@@ -86,13 +106,17 @@ export function buildElectionZoneBoard(
         ? surname(candidateByParty[z.leader]).toUpperCase()
         : z.leader.toUpperCase();
 
+      const region = regionById.get(z.regionId);
+
       return {
         id: z.regionId,
         name: z.regionName,
         members: z.stateNames,
         badge: { label: `LED ${led}`, color: z.leaderColor },
         rows,
-        note: zoneNotes?.[z.regionId],
+        note: region
+          ? zoneCaption(results, region, candidateByParty)
+          : undefined,
         accent: z.leaderColor,
       };
     }),

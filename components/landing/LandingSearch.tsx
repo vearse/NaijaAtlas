@@ -60,15 +60,29 @@ export default function LandingSearch({
     router.push(exploreUrlFromSearch(entry));
   };
 
+  const openAtlas = () => {
+    setOpen(false);
+    onSpotlightClose?.();
+    if (results[0]) {
+      router.push(exploreUrlFromSearch(results[0]));
+      return;
+    }
+    router.push("/explore");
+  };
+
   const showDropdown = open && results.length > 0;
   const inSpotlight = spotlightOpen;
 
   return (
     <div className="relative w-full max-w-xl">
-      <div
+      <form
         className={`relative flex items-center w-full rounded-full bg-surface-card border border-border-subtle shadow-sm focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20 transition-all ${
           inSpotlight ? "ring-2 ring-primary-container/30" : ""
         }`}
+        onSubmit={(e) => {
+          e.preventDefault();
+          openAtlas();
+        }}
       >
         <span className="text-slate-400 ml-4 shrink-0">
           <IconSearch className="w-5 h-5" />
@@ -89,15 +103,14 @@ export default function LandingSearch({
             ⌘K
           </kbd>
           <button
-            type="button"
-            aria-label="Search submit"
-            onClick={() => query && search(query)}
+            type="submit"
+            aria-label="Open the full atlas"
             className="bg-primary-container hover:bg-primary text-white p-2.5 rounded-full flex items-center justify-center transition-colors shadow-sm active:scale-95"
           >
             <IconArrow className="w-[18px] h-[18px]" />
           </button>
         </div>
-      </div>
+      </form>
 
       {showDropdown && (
         <ul

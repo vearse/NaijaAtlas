@@ -76,7 +76,7 @@ export default function DataHubClient(data: DataHubData) {
                 <span className="text-primary-container">measures up.</span>
               </h1>
               <p className="mt-4 max-w-xl text-body-lg leading-relaxed text-text-secondary">
-                Revenue, literacy, health and more, ranked and mapped straight
+                Revenue, literacy, enrolment and more, ranked and mapped straight
                 from official records. Nothing is modelled or estimated.
               </p>
             </div>
@@ -143,7 +143,7 @@ export default function DataHubClient(data: DataHubData) {
         <HubSection
           id="social"
           eyebrow="Social &amp; human capital"
-          title="Education and health indicators"
+          title="Education & literacy indicators"
         >
           <IndicatorExplorer
             indicators={indicators}

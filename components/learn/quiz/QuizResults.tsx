@@ -6,6 +6,10 @@ import { motion } from "motion/react";
 import type { QuizQuestion } from "@/lib/learn/questions";
 import type { QuizMode } from "@/lib/learn/quizModes";
 import { ConfettiBurst, CountUp } from "@/components/learn/quiz/Fx";
+import LeaderboardHallPanel from "@/components/learn/LeaderboardHallPanel";
+import { useSession } from "@/lib/auth/client";
+import { useAuthUi } from "@/components/auth/AuthProvider";
+import { readPendingRun } from "@/lib/learn/pendingRun";
 
 export type AnswerLog = {
   question: QuizQuestion;
@@ -30,6 +34,7 @@ export default function QuizResults({
   xp,
   bestStreak,
   newBest,
+  boardReload = 0,
   onReplay,
   onChangeMode,
 }: {
@@ -39,6 +44,7 @@ export default function QuizResults({
   xp: number;
   bestStreak: number;
   newBest: boolean;
+  boardReload?: number;
   onReplay: () => void;
   onChangeMode: () => void;
 }) {
@@ -48,6 +54,9 @@ export default function QuizResults({
   const stars = pct >= 90 ? 3 : pct >= 75 ? 2 : pct >= 50 ? 1 : 0;
   const missed = log.filter((l) => l.outcome !== "correct");
   const v = verdict(pct);
+  const { data: session } = useSession();
+  const { openAuth } = useAuthUi();
+  const guestPending = !session?.user && readPendingRun();
   const [copied, setCopied] = useState(false);
   const r = 54;
   const c = 2 * Math.PI * r;
@@ -68,7 +77,7 @@ export default function QuizResults({
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-5 px-4 py-8">
+    <div className="mx-auto w-full max-w-4xl space-y-5 px-4 py-8">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -171,8 +180,37 @@ export default function QuizResults({
           >
             {copied ? "Copied!" : "Share result"}
           </button>
+          <Link
+            href="#result-leaderboard"
+            className="flex h-11 flex-1 items-center justify-center rounded-xl bg-primary-container font-semibold text-white hover:bg-[#006d40]"
+          >
+            View leaderboard
+          </Link>
         </div>
       </motion.div>
+
+      {guestPending && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          Your score is saved on this device.{" "}
+          <button
+            type="button"
+            onClick={() => openAuth("signup")}
+            className="font-semibold text-amber-900 underline"
+          >
+            Sign up free
+          </button>{" "}
+          to claim it on the leaderboard.
+        </div>
+      )}
+
+      <div id="result-leaderboard">
+        <LeaderboardHallPanel
+          limit={20}
+          reloadKey={boardReload}
+          showChallenges
+          hideFullLink={false}
+        />
+      </div>
 
       {missed.length ? (
         <motion.div

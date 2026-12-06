@@ -5,11 +5,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { HUB_NAV } from "@/lib/navigation/hubNav";
 import NaijaAtlasMark from "@/components/brand/NaijaAtlasMark";
+import HeaderAccountCta from "@/components/auth/HeaderAccountCta";
 import {
   IconClose,
   IconMenu,
   IconSearch,
-  IconVote,
 } from "@/components/landing/icons";
 
 type Props = {
@@ -46,13 +46,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
             >
               <IconSearch className="w-[20px] h-[20px]" />
             </button>
-            <Link
-              href="/civic/map/elections"
-              className="hidden sm:inline-flex items-center gap-2 bg-primary-container hover:bg-primary text-white font-label-md px-4 py-2 rounded-full border border-emerald-600/30 shadow-sm shadow-emerald-700/20 active:scale-95 transition-colors duration-150"
-            >
-              <IconVote className="w-[18px] h-[18px]" />
-              Find my polling unit
-            </Link>
+            <HeaderAccountCta variant="pill" />
             <button
               type="button"
               aria-label="Menu"
@@ -106,9 +100,13 @@ export default function LandingHeader({ onSearchOpen }: Props) {
                   {s.label}
                 </Link>
               ))}
+              <HeaderAccountCta
+                variant="solid"
+                className="!inline-flex w-full justify-center rounded-lg"
+              />
               <Link
                 href="/explore"
-                className="mt-4 text-center bg-primary-container text-white py-3 rounded-lg text-label-md"
+                className="mt-2 text-center bg-primary-container text-white py-3 rounded-lg text-label-md"
                 onClick={() => setMenuOpen(false)}
               >
                 Open the map

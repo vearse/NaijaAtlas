@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { LgaLocation } from "@/types/location";
-import { formatNumber } from "@/lib/places/formatters";
+import { formatNumber, formatWardCount } from "@/lib/places/formatters";
 import {
   IconArrow,
   IconChevronRight,
@@ -90,7 +90,7 @@ export default function ProfileLgaSection({
                     <span className="min-w-0">
                       <span className="block truncate">{lga.name}</span>
                       <span className="block text-[11px] font-normal text-text-muted">
-                        {lga.wardCount} wards
+                        {formatWardCount(lga.wardCount)} wards
                         {lga.areaKm2 ? ` · ${formatNumber(lga.areaKm2)} km²` : ""}
                       </span>
                     </span>
@@ -135,7 +135,7 @@ export default function ProfileLgaSection({
                   {selected.stateName} State · {regionName} zone
                 </p>
                 <dl className="mt-4 grid grid-cols-2 gap-3">
-                  <Cell term="Electoral wards" value={formatNumber(selected.wardCount)} />
+                  <Cell term="Electoral wards" value={formatWardCount(selected.wardCount)} />
                   <Cell
                     term="Land area"
                     value={selected.areaKm2 ? `${formatNumber(selected.areaKm2)} km²` : "Not published"}
@@ -168,9 +168,10 @@ export default function ProfileLgaSection({
                   <p>
                     {selected.name} is one of {lgas.length} local government areas in{" "}
                     {stateName} State. It sits in the {regionName} geopolitical zone and
-                    is divided into {selected.wardCount} electoral wards for INEC
-                    delimitation — the ward roll is how polling units are grouped for
-                    elections and civic lookups.
+                    {selected.wardCount > 0
+                      ? `is divided into ${selected.wardCount} electoral wards for INEC delimitation`
+                      : "has ward counts that are not yet in our gazetteer"} — the ward roll is
+                    how polling units are grouped for elections and civic lookups.
                   </p>
                   {selected.areaKm2 && stateAreaKm2 ? (
                     <p>

@@ -132,9 +132,9 @@ export default function SectionDoorsGrid({
           badgeClass="bg-slate-100 text-slate-700 border border-slate-200"
           title="Explore the land."
           body="Rivers, lakes, landforms, and ecology layers across Nigeria."
-          stat="923,768 SQ KM"
-          href="/places#land"
-          cta="Places & land"
+          stat="~914K KM²"
+          href="/land"
+          cta="Land hub"
           accent="text-primary"
         />
 

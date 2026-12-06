@@ -10,7 +10,7 @@ export default function PollingFinderCta() {
   const locate = () => {
     const q = query.trim();
     const base = "/civic/map/elections";
-    router.push(q ? `${base}&vin=${encodeURIComponent(q)}` : base);
+    router.push(q ? `${base}?pu=${encodeURIComponent(q)}` : base);
   };
 
   return (
@@ -40,9 +40,8 @@ export default function PollingFinderCta() {
             Need to verify your polling station for 2027?
           </h3>
           <p className="text-body-md text-text-secondary max-w-xl mt-1">
-            Input your voter card VIN or state and LGA to reveal the street
-            address, registration volume, and past election turnouts on the
-            electoral map.
+            Enter your INEC polling-unit code, or pick state and LGA on the Civic
+            map. Your voter card VIN is never required.
           </p>
         </div>
       </div>
@@ -52,7 +51,7 @@ export default function PollingFinderCta() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && locate()}
-          placeholder="Enter VIN or State..."
+          placeholder="Polling unit code…"
           className="bg-surface-card border border-border-subtle rounded-xl px-4 py-3 text-body-md text-text-primary placeholder:text-slate-400 w-full md:w-64 focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container focus:outline-none"
         />
         <button

@@ -1,4 +1,5 @@
 export type HubNavId =
+  | "places"
   | "land"
   | "people"
   | "travel"
@@ -16,11 +17,9 @@ export type HubNavItem = {
 /**
  * Section hub chrome — Land · People · Travel · Civic · Economy · Data · Learn
  *
- * Places is deliberately absent: it is no longer a top-level section. It is
- * reached from the Home page's Geopolitical Directory band (`/places`), which
- * owns the state directory and every `/places/[state]` profile.
  */
 export const HUB_NAV: HubNavItem[] = [
+  // { id: "places", label: "Places", href: "/places" },
   { id: "land", label: "Land", href: "/land" },
   { id: "people", label: "People", href: "/people" },
   { id: "travel", label: "Travel", href: "/travel" },

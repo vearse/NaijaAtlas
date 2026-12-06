@@ -321,7 +321,7 @@ export default function ElectionResults({
       )}
 
       <SourceNote
-        source={`${results.election.declaredBy} · ${results.election.sourceUrl}`}
+        source={`${results.election.declaredBy} published presidential results`}
         updated={results.election.date}
       />
     </div>

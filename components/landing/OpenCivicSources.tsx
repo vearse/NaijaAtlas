@@ -3,7 +3,7 @@ const SOURCES = [
   { code: "NBS", label: "Statistics", dot: "bg-teal-600" },
   { code: "NPC", label: "Population", dot: "bg-amber-600" },
   { code: "UN SALB", label: "Boundaries", dot: "bg-slate-400" },
-  { code: "NDHS", label: "Health 2024", dot: "bg-emerald-600" },
+  { code: "NDHS", label: "Health 2021", dot: "bg-emerald-600" },
 ] as const;
 
 export default function OpenCivicSources() {

@@ -32,25 +32,29 @@ export default function HeroNigeriaMap({
         mapClassName="h-[24rem] w-full sm:h-[28rem] lg:h-[32rem]"
       />
 
-      <div className="mt-3 min-h-[3.25rem]">
+      <div className="-mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         {selected ? (
-          <div className="flex items-start justify-between gap-3">
-            <p className="line-clamp-2 text-body-sm text-text-secondary">
-              <span className="font-semibold text-text-primary">{selected.name}: </span>
-              {describe(selected)}
-            </p>
+          <p className="min-w-0 flex-1 line-clamp-2 text-body-sm text-text-secondary">
+            <span className="font-semibold text-text-primary">{selected.name}: </span>
+            {describe(selected)}{" "}
             <Link
               href={`/places/${selected.slug}`}
-              className="shrink-0 text-label-md font-semibold text-primary hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
-              Profile →
+              Profile
             </Link>
-          </div>
+          </p>
         ) : (
           <p className="text-body-sm text-text-muted">
             Tap any state for a quick introduction.
           </p>
         )}
+        <Link
+          href="/explore"
+          className="inline-flex h-9 shrink-0 items-center rounded-full bg-primary-container px-3.5 text-xs font-semibold text-white hover:bg-[#006d40]"
+        >
+          Explore all
+        </Link>
       </div>
 
       {/* <div className="mt-3 flex flex-wrap gap-2">
