@@ -13,16 +13,21 @@ function read(name: string, legacy?: string): string | undefined {
   return process.env[name] ?? (legacy ? process.env[legacy] : undefined);
 }
 
+function directDatabaseUrl(): string | undefined {
+  const direct = read("DATABASE_URL", "NEXT_DATABASE_URL");
+  const trimmed = direct?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
 export function databaseDialect(): DbDialect {
   const explicit = read("DB_DIALECT");
   if (explicit === "mysql" || explicit === "postgres") return explicit;
 
-  const url = databaseUrl();
+  // Read the URL directly. Do not call databaseUrl() — that function calls
+  // back into this one, and Netlify only sets NEXT_DATABASE_URL.
+  const url = directDatabaseUrl();
   if (url?.startsWith("mysql://")) return "mysql";
-  if (
-    url?.startsWith("postgres://") ||
-    url?.startsWith("postgresql://")
-  ) {
+  if (url?.startsWith("postgres://") || url?.startsWith("postgresql://")) {
     return "postgres";
   }
 
@@ -65,8 +70,8 @@ export function databaseUrl(): string | undefined {
     return buildFromComponents(dialect);
   }
 
-  const direct = read("DATABASE_URL", "NEXT_DATABASE_URL");
-  if (direct?.trim()) return direct.trim();
+  const direct = directDatabaseUrl();
+  if (direct) return direct;
 
   return buildFromComponents(dialect);
 }
@@ -82,9 +87,9 @@ export function requireDatabaseUrl(): string {
 }
 
 export function databaseSsl(): "require" | false | undefined {
-  const raw = read("DATABASE_SSL", "NEXT_DATABASE_SSL");
-  if (raw === "require") return "require";
-  if (raw === "false") return false;
+  const raw = read("DATABASE_SSL", "NEXT_DATABASE_SSL")?.toLowerCase();
+  if (raw === "require" || raw === "true" || raw === "1") return "require";
+  if (raw === "false" || raw === "0") return false;
   if (databaseDialect() === "mysql") return false;
   return undefined;
 }

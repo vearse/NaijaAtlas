@@ -15,6 +15,7 @@ export default defineConfig({
   out: "./drizzle",
   dialect: dialect === "mysql" ? "mysql" : "postgresql",
   dbCredentials: { url },
-  strict: true,
+  // Netlify sets CI. Asking for confirmation there hangs the build.
+  strict: process.env.CI !== "true",
   verbose: true,
 });
