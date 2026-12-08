@@ -226,6 +226,33 @@ const NIGERIA: QuestionGenerator[] = [
     },
   },
   {
+    id: "ng-republic",
+    label: "Republic",
+    topic: "nigeria",
+    kind: "choice",
+    subjects: (ix) => (ix.fb.country.republic?.match(/\d{4}/) ? ["NG"] : []),
+    build: (_id, ctx) => {
+      const republic = ctx.ix.fb.country.republic!;
+      const y = Number(republic.match(/\d{4}/)![0]);
+      const indepYear = ctx.ix.fb.country.independence?.match(/\d{4}/)?.[0];
+      const day = republic.replace(/\s*\d{4}/, "").trim();
+      const options = numberOptions(ctx, y, 4, 1950).map((o) => ({ ...o, label: o.id }));
+      return {
+        prompt: "In what year did Nigeria become a republic?",
+        options,
+        answerId: String(y),
+        answerLabel: String(y),
+        hint: indepYear
+          ? `Independence was ${indepYear}. The republic came${day ? ` on ${day}` : " later"}.`
+          : day
+            ? `It was on ${day}.`
+            : "Three years after independence.",
+        explanation: `Nigeria became a republic on ${republic}, with Nnamdi Azikiwe as president.`,
+        learnMoreHref: "/places",
+      };
+    },
+  },
+  {
     id: "ng-state-count",
     label: "How many states",
     topic: "nigeria",
@@ -411,7 +438,7 @@ const STATE: QuestionGenerator[] = [
   {
     id: "state-created",
     label: "Year created",
-    topic: "state",
+    topic: "history",
     kind: "choice",
     subjects: (ix) => realStates(ix).filter((s) => s.yearCreated).map((s) => s.id),
     build: (id, ctx) => {
@@ -608,7 +635,7 @@ const STATE: QuestionGenerator[] = [
   {
     id: "state-population-rank",
     label: "Population face-off",
-    topic: "state",
+    topic: "civic",
     kind: "choice",
     subjects: (ix) => {
       const ranked = ix.fb.states.filter((s) => s.population).sort((a, b) => b.population! - a.population!);
@@ -637,7 +664,7 @@ const STATE: QuestionGenerator[] = [
   {
     id: "state-area-rank",
     label: "Size face-off",
-    topic: "state",
+    topic: "civic",
     kind: "choice",
     subjects: (ix) => {
       const ranked = ix.fb.states.filter((s) => s.landAreaKm2).sort((a, b) => b.landAreaKm2! - a.landAreaKm2!);
@@ -666,7 +693,7 @@ const STATE: QuestionGenerator[] = [
   {
     id: "state-governor",
     label: "Governors",
-    topic: "state",
+    topic: "politics",
     kind: "choice",
     subjects: (ix) => realStates(ix).filter((s) => s.governor).map((s) => s.id),
     build: (id, ctx) => {
@@ -1005,7 +1032,7 @@ const BANK = TRIVIA_ITEMS.map((item) => ({
 const BANK_GROUPS: { id: string; topic: QuizTopic; label: string }[] = [
   { id: "trivia-history", topic: "history", label: "History desk" },
   { id: "trivia-politics", topic: "politics", label: "Politics desk" },
-  { id: "trivia-civic", topic: "civic", label: "Civic desk" },
+  { id: "trivia-civic", topic: "civic", label: "Civic facts" },
 ];
 
 const TRIVIA: QuestionGenerator[] = BANK_GROUPS.map((group) => ({

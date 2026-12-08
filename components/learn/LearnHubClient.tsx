@@ -21,9 +21,8 @@ const FILTERS = [
   { id: "all", label: "All games" },
   { id: "map", label: "Map hunts" },
   { id: "geography", label: "Geography" },
-  { id: "civic", label: "Civic" },
-  { id: "history", label: "History" },
-  { id: "politics", label: "Politics" },
+  { id: "history", label: "History and Civic" },
+  { id: "politics", label: "Politics & elections" },
   { id: "arcade", label: "Arcade" },
 ] as const;
 

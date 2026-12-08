@@ -23,6 +23,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:deploy": "drizzle-kit push --force",
+    "db:test": "tsx scripts/test-db-connection.ts",
     "test": "node --import tsx --test lib/learn/*.test.ts lib/db/*.test.ts"
   },
   "dependencies": {

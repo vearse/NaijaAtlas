@@ -23,7 +23,8 @@ const CHIPS = [
   { id: "all", label: "All groups" },
   { id: "geography", label: "Geography" },
   { id: "map", label: "Map hunts" },
-  { id: "civic", label: "Nigeria overview" },
+  { id: "history", label: "History and Civic" },
+  { id: "politics", label: "Politics & elections" },
   { id: "arcade", label: "Arcade & daily" },
 ] as const;
 

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { fromUnknownError, jsonError, jsonOk } from "@/lib/api/http";
 import { requireSession } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
+import { jsonBind } from "@/lib/db/json";
 import { newId } from "@/lib/db/ids";
 import { SAVE_KINDS, saves } from "@/lib/db/schema";
 
@@ -57,7 +58,7 @@ export async function POST(req: Request) {
         .set({
           title: body.title,
           href,
-          details: body.details ?? existing.details ?? {},
+          details: jsonBind(body.details ?? existing.details ?? {}),
           updatedAt: new Date(),
         })
         .where(eq(saves.id, existing.id))
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
         entityId: body.entityId,
         title: body.title,
         href,
-        details: body.details ?? {},
+        details: jsonBind(body.details ?? {}),
       })
       .returning();
 

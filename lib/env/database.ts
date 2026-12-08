@@ -35,13 +35,12 @@ export function databaseDialect(): DbDialect {
   return "postgres";
 }
 
+/** True when host/user/database parts are set — not for `DB_DIALECT` alone (breaks Netlify). */
 function usesComponentConfig(): boolean {
   return Boolean(
-    read("DB_DIALECT") ||
-      read("DB_HOST") ||
+    read("DB_HOST") ||
       read("DB_NAME") ||
       read("DB_DATABASE") ||
-      read("DB_PORT") ||
       read("DB_USER") ||
       read("DB_USERNAME") ||
       read("DB_PASSWORD")

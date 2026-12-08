@@ -10,8 +10,8 @@ import { loadLearnFactBase } from "@/lib/server/loadLearnFactBase";
 export const runtime = "nodejs";
 
 const pickSchema = z.object({
-  key: z.string().min(1).max(120),
-  pickedId: z.string().max(80).nullable(),
+  key: z.string().min(1).max(200),
+  pickedId: z.string().max(160).nullable(),
 });
 
 const bodySchema = z.object({
@@ -20,8 +20,8 @@ const bodySchema = z.object({
   picks: z.array(pickSchema).min(1).max(100),
   timeMs: z.number().int().min(0).max(3_600_000),
   bestStreak: z.number().int().min(0).max(100).optional(),
-  /** Optional client score — rejected when it diverges from server grade. */
-  score: z.number().int().min(0).max(1_000_000).optional(),
+  /** Display score from the client — grading never uses this. */
+  score: z.number().min(0).max(1_000_000).optional(),
 });
 
 function submissionKey(

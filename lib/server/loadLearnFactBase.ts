@@ -1,5 +1,11 @@
-import fs from "fs";
-import path from "path";
+import statesJson from "@/data/locations/states.json";
+import regionsJson from "@/data/locations/regions.json";
+import lgasJson from "@/data/locations/lgas.json";
+import generalJson from "@/data/compare/states/general.json";
+import geographyJson from "@/data/compare/states/geography.json";
+import governanceJson from "@/data/compare/states/governance/2023-2027.json";
+import lgaGeneralJson from "@/data/compare/lgas/general.json";
+import countryGeneralJson from "@/data/compare/country/general.json";
 import { loadStateFacts } from "@/lib/server/stateFacts";
 import type {
   QuizFactBase,
@@ -7,11 +13,34 @@ import type {
   QuizStateFacts,
 } from "@/lib/learn/factBase";
 
-function loadJson<T>(root: string, rel: string, fallback: T): T {
-  const file = path.join(root, rel);
-  if (!fs.existsSync(file)) return fallback;
-  return JSON.parse(fs.readFileSync(file, "utf-8")) as T;
-}
+type StateRow = {
+  id: string;
+  slug: string;
+  name: string;
+  regionId: string;
+  regionName: string;
+  lgaCount: number;
+};
+type RegionRow = { id: string; name: string; color: string; stateIds: string[] };
+type LgaRow = {
+  id: string;
+  name: string;
+  parentId: string;
+  wardCount?: number;
+  areaKm2?: number | null;
+};
+type GeneralRow = Record<string, unknown>;
+type LgaGeneralRow = Record<string, unknown>;
+type GovernanceRow = { governor?: { name?: string; party?: string } };
+
+const STATES = statesJson as StateRow[];
+const REGIONS = regionsJson as RegionRow[];
+const LGA_ROWS = lgasJson as LgaRow[];
+const GENERAL = generalJson as Record<string, GeneralRow>;
+const GEOGRAPHY = geographyJson as Record<string, GeneralRow>;
+const GOVERNANCE = governanceJson as Record<string, GovernanceRow>;
+const LGA_GENERAL = lgaGeneralJson as Record<string, LgaGeneralRow>;
+const COUNTRY = (countryGeneralJson as Record<string, GeneralRow>).NG ?? {};
 
 function text(v: unknown): string | null {
   if (typeof v !== "string") return null;
@@ -35,38 +64,26 @@ function list(v: unknown, sep: RegExp): string[] {
   return t ? t.split(sep).map((s) => s.trim()).filter(Boolean) : [];
 }
 
-type StateRow = { id: string; slug: string; name: string; regionId: string; regionName: string; lgaCount: number };
-type RegionRow = { id: string; name: string; color: string; stateIds: string[] };
-type LgaRow = { id: string; name: string; parentId: string; wardCount?: number; areaKm2?: number | null };
-type GeneralRow = Record<string, unknown>;
-type LgaGeneralRow = Record<string, unknown>;
-type GovernanceRow = { governor?: { name?: string; party?: string } };
+let cached: QuizFactBase | null = null;
 
-/** Builds the quiz fact base from the same registries the hubs read. */
-export function loadLearnFactBase(root = process.cwd()): QuizFactBase {
-  const states = loadJson<StateRow[]>(root, "data/locations/states.json", []);
-  const regions = loadJson<RegionRow[]>(root, "data/locations/regions.json", []);
-  const lgaRows = loadJson<LgaRow[]>(root, "data/locations/lgas.json", []);
-  const general = loadJson<Record<string, GeneralRow>>(root, "data/compare/states/general.json", {});
-  const geography = loadJson<Record<string, GeneralRow>>(root, "data/compare/states/geography.json", {});
-  const governance = loadJson<Record<string, GovernanceRow>>(
-    root,
-    "data/compare/states/governance/2023-2027.json",
-    {}
-  );
-  const lgaGeneral = loadJson<Record<string, LgaGeneralRow>>(root, "data/compare/lgas/general.json", {});
-  const country = loadJson<Record<string, GeneralRow>>(root, "data/compare/country/general.json", {}).NG ?? {};
-  const facts = loadStateFacts(root);
+/**
+ * Builds the quiz fact base from the same registries the hubs read.
+ * JSON is imported so Netlify/serverless bundles include it (fs.readFile
+ * from process.cwd() is missing in isolated API functions).
+ */
+export function loadLearnFactBase(_root = process.cwd()): QuizFactBase {
+  if (cached) return cached;
 
-  const idByName = new Map(states.map((s) => [s.name.toLowerCase(), s.id]));
+  const facts = loadStateFacts();
+  const idByName = new Map(STATES.map((s) => [s.name.toLowerCase(), s.id]));
   idByName.set("nasarawa", "NG-NA");
   idByName.set("fct", "NG-FC");
   idByName.set("abuja", "NG-FC");
 
-  const quizStates: QuizStateFacts[] = states.map((s) => {
-    const g = general[s.id] ?? {};
-    const geo = geography[s.id] ?? {};
-    const gov = governance[s.id]?.governor;
+  const quizStates: QuizStateFacts[] = STATES.map((s) => {
+    const g = GENERAL[s.id] ?? {};
+    const geo = GEOGRAPHY[s.id] ?? {};
+    const gov = GOVERNANCE[s.id]?.governor;
     return {
       id: s.id,
       slug: s.slug,
@@ -93,8 +110,8 @@ export function loadLearnFactBase(root = process.cwd()): QuizFactBase {
     };
   });
 
-  const lgas: QuizLgaFacts[] = lgaRows.map((l) => {
-    const g = lgaGeneral[l.id] ?? {};
+  const lgas: QuizLgaFacts[] = LGA_ROWS.map((l) => {
+    const g = LGA_GENERAL[l.id] ?? {};
     return {
       id: l.id,
       name: l.name,
@@ -109,18 +126,25 @@ export function loadLearnFactBase(root = process.cwd()): QuizFactBase {
     };
   });
 
-  return {
+  cached = {
     country: {
-      officialName: text(country.officialName),
-      capital: text(country.capital),
-      independence: text(country.independence),
-      currency: text(country.currency),
-      timezone: text(country.timezone),
-      callingCode: text(country.callingCode),
-      lgaTotal: Math.max(Object.keys(lgaGeneral).length, lgas.length),
+      officialName: text(COUNTRY.officialName),
+      capital: text(COUNTRY.capital),
+      independence: text(COUNTRY.independence),
+      republic: text(COUNTRY.republic),
+      currency: text(COUNTRY.currency),
+      timezone: text(COUNTRY.timezone),
+      callingCode: text(COUNTRY.callingCode),
+      lgaTotal: Math.max(Object.keys(LGA_GENERAL).length, lgas.length),
     },
-    zones: regions.map((r) => ({ id: r.id, name: r.name, color: r.color, stateIds: r.stateIds })),
+    zones: REGIONS.map((r) => ({
+      id: r.id,
+      name: r.name,
+      color: r.color,
+      stateIds: r.stateIds,
+    })),
     states: quizStates,
     lgas,
   };
+  return cached;
 }

@@ -164,7 +164,10 @@ export const learnRuns = pgTable(
     pct: integer("pct").notNull(),
     xp: integer("xp").notNull(),
     bestStreak: integer("best_streak").notNull().default(0),
-    answers: jsonb("answers").$type<string[]>().notNull().default([]),
+    answers: jsonb("answers")
+      .$type<string[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

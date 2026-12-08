@@ -41,6 +41,14 @@ describe("database env", () => {
     assert.equal(databaseSsl(), "require");
   });
 
+  it("uses DATABASE_URL when only DB_DIALECT is set (Netlify)", () => {
+    clearEnv();
+    process.env.DB_DIALECT = "postgres";
+    process.env.DATABASE_URL = "postgres://user:pass@37.27.45.69:60054/postgres";
+    assert.equal(databaseDialect(), "postgres");
+    assert.equal(databaseUrl(), process.env.DATABASE_URL);
+  });
+
   it("lets local DB_* win over a stale DATABASE_URL", () => {
     clearEnv();
     process.env.DB_DIALECT = "mysql";

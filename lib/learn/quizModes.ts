@@ -12,8 +12,8 @@ export const ALL_TOPICS: { id: QuizTopic; label: string; emoji: string }[] = [
   { id: "nigeria", label: "Nigeria overview", emoji: "🇳🇬" },
   { id: "state", label: "States", emoji: "🗺️" },
   { id: "lga", label: "LGAs", emoji: "🏘️" },
-  { id: "history", label: "History", emoji: "📜" },
-  { id: "politics", label: "Politics", emoji: "🗳️" },
+  { id: "history", label: "History and Civic", emoji: "📜" },
+  { id: "politics", label: "Politics & elections", emoji: "🗳️" },
   { id: "civic", label: "Civic", emoji: "🏛️" },
 ];
 
@@ -75,7 +75,7 @@ export const QUIZ_MODES: QuizMode[] = [
     id: "classic",
     title: "Classic mix",
     tagline: "A bit of everything",
-    description: "States, LGAs, history, elections and civic facts — choose your topics.",
+    description: "States, LGAs, history, civic facts and elections — choose your topics.",
     emoji: "🎯",
     category: "geography",
     filter: { kinds: ["choice", "map-state"] },
@@ -140,13 +140,14 @@ export const QUIZ_MODES: QuizMode[] = [
     id: "nigeria",
     title: "Nigeria overview",
     tagline: "The big picture",
-    description: "Capital, independence, counts, slogans and the biggest, smallest and most populous states.",
+    description: "Capital, independence, the republic, counts, slogans and the biggest, smallest and most populous states.",
     emoji: "🇳🇬",
-    category: "civic",
+    category: "geography",
     filter: {
       generatorIds: [
         "ng-capital",
         "ng-independence",
+        "ng-republic",
         "ng-state-count",
         "ng-lga-count",
         "zone-state-count",
@@ -162,32 +163,22 @@ export const QUIZ_MODES: QuizMode[] = [
   },
   {
     id: "history",
-    title: "History",
-    tagline: "How Nigeria got here",
-    description: "Independence, the republic, the civil war, the railway, writers, and the 1979, 1983 and 1993 presidential results.",
+    title: "History and Civic",
+    tagline: "The story and the numbers",
+    description: "When states and agencies were created, independence and the republic, plus population, land, IGR, the voters' register and House seats.",
     emoji: "📜",
     category: "history",
-    filter: { topics: ["history"] },
+    filter: { topics: ["history", "civic"] },
     defaultLength: 10,
   },
   {
     id: "politics",
     title: "Politics & elections",
     tagline: "Votes that shaped the republic",
-    description: "Presidential winners, running mates, state results, governors and deputies, drawn from the atlas election files.",
+    description: "Every presidential election from 1979 to 2023, parties, governors, deputies and senators.",
     emoji: "🗳️",
     category: "politics",
     filter: { topics: ["politics"] },
-    defaultLength: 10,
-  },
-  {
-    id: "civic",
-    title: "Civic desk",
-    tagline: "How the republic works",
-    description: "Senators, House seats, the voters' register and party names from the atlas, plus the constitution desk.",
-    emoji: "🏛️",
-    category: "civic",
-    filter: { topics: ["civic"] },
     defaultLength: 10,
   },
   {
@@ -231,5 +222,6 @@ export const QUIZ_MODES: QuizMode[] = [
 ];
 
 export function getQuizMode(id: string | null | undefined): QuizMode {
-  return QUIZ_MODES.find((m) => m.id === id) ?? QUIZ_MODES[0];
+  const resolved = id === "civic" ? "history" : id;
+  return QUIZ_MODES.find((m) => m.id === resolved) ?? QUIZ_MODES[0];
 }

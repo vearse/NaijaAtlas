@@ -126,7 +126,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "democracy-day",
-    topic: "civic",
+    topic: "history",
     prompt: "Which date is Nigeria's Democracy Day?",
     answer: "12 June",
     wrong: ["1 October", "29 May", "1 January"],
@@ -136,7 +136,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "anthem-current",
-    topic: "civic",
+    topic: "history",
     prompt: "What is Nigeria's national anthem?",
     answer: "Nigeria, We Hail Thee",
     wrong: ["Arise, O Compatriots", "Nigeria, We Stand United", "Hail to the Chief"],
@@ -176,7 +176,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "voting-age",
-    topic: "civic",
+    topic: "politics",
     prompt: "What is the minimum voting age in Nigeria?",
     answer: "18",
     wrong: ["16", "21", "25"],
@@ -186,7 +186,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "presidential-term",
-    topic: "civic",
+    topic: "politics",
     prompt: "How long is one presidential term under the 1999 Constitution?",
     answer: "4 years",
     wrong: ["5 years", "6 years", "2 years"],
@@ -226,7 +226,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "inec-role",
-    topic: "civic",
+    topic: "politics",
     prompt: "Which body conducts Nigeria's federal elections?",
     answer: "INEC",
     wrong: ["EFCC", "NPC", "CBN"],
@@ -236,7 +236,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "constitution-year",
-    topic: "civic",
+    topic: "history",
     prompt: "Which constitution currently governs Nigeria?",
     answer: "1999 Constitution",
     wrong: ["1963 Constitution", "1979 Constitution", "1960 Independence Constitution"],
@@ -246,7 +246,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "nysc-year",
-    topic: "civic",
+    topic: "history",
     prompt: "In what year was the National Youth Service Corps established?",
     answer: "1973",
     wrong: ["1967", "1985", "1999"],
@@ -256,7 +256,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "efcc-year",
-    topic: "civic",
+    topic: "history",
     prompt: "Which agency was created in 2003 to fight economic and financial crimes?",
     answer: "EFCC",
     wrong: ["ICPC", "NDLEA", "DSS"],
@@ -266,7 +266,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "motto",
-    topic: "civic",
+    topic: "history",
     prompt: "What is Nigeria's national motto?",
     answer: "Unity and Faith, Peace and Progress",
     wrong: ["Unity and Faith, Justice and Progress", "Peace and Unity, Faith and Progress", "Justice, Unity and Progress"],
@@ -286,7 +286,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "supreme-court",
-    topic: "civic",
+    topic: "history",
     prompt: "What is the highest court in Nigeria?",
     answer: "Supreme Court",
     wrong: ["Court of Appeal", "Federal High Court", "National Industrial Court"],
@@ -296,7 +296,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "anthem-2024",
-    topic: "civic",
+    topic: "history",
     prompt: "When did Nigeria return to the national anthem “Nigeria, We Hail Thee”?",
     answer: "2024",
     wrong: ["1978", "1999", "1960"],
@@ -397,7 +397,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "inec-1998",
-    topic: "civic",
+    topic: "politics",
     prompt: "Which body conducts Nigeria's elections?",
     answer: "INEC",
     wrong: ["EFCC", "NJC", "NPC"],
@@ -407,7 +407,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "constitution-1999",
-    topic: "civic",
+    topic: "history",
     prompt: "Which constitution is the basis of the Fourth Republic?",
     answer: "The 1999 Constitution",
     wrong: ["The 1979 Constitution", "The 1963 Constitution", "The 1960 Constitution"],
@@ -467,7 +467,7 @@ const DESK: TriviaItem[] = [
   },
   {
     id: "flag-colours",
-    topic: "civic",
+    topic: "history",
     prompt: "Which colours are on Nigeria's national flag?",
     answer: "Green, white, green",
     wrong: ["Green, white, green, green", "Green, yellow, green", "White, green, white"],

@@ -27,6 +27,7 @@ import e2011 from "@/data/politics/results/2011/presidential_results.json";
 import e2015 from "@/data/politics/results/2015/presidential_results.json";
 import e2019 from "@/data/politics/results/2019/presidential_results.json";
 import e2023 from "@/data/politics/results/2023/presidential_results.json";
+import economy2024 from "@/data/compare/states/economy/2024.json";
 import type { QuestionGenerator, QuizIndex, QuizOption, QuizTopic } from "@/lib/learn/questions";
 import { shuffle, type Rng } from "@/lib/learn/rng";
 
@@ -58,6 +59,7 @@ const PORTS = portsJson as Port[];
 const PEOPLE = spotlightJson as People[];
 const OFFICES = governanceJson as Record<string, Office>;
 const VOTERS_2023 = (voters2023 as { states: Record<string, number> }).states;
+const IGR_2024 = economy2024 as Record<string, { igr?: string }>;
 const SKIP_FESTIVALS = new Set(["new-yam-festival", "manwu"]);
 
 const PAD_PARTIES = ["APC", "PDP", "LP", "NNPP", "APGA", "SDP", "NPN", "UPN", "NPP", "PRP", "NRC", "GNPP", "AD", "AC"];
@@ -132,7 +134,7 @@ function elections(era: "history" | "politics"): ElectionFile[] {
 
 function winnerGen(era: "history" | "politics"): QuestionGenerator {
   const rows = elections(era);
-  const topic: QuizTopic = era === "history" ? "history" : "politics";
+  const topic: QuizTopic = "politics";
   return {
     id: era === "history" ? "hist-election-winner" : "pol-election-winner",
     label: era === "history" ? "Past presidential winners" : "Presidential winners",
@@ -162,7 +164,7 @@ function winnerGen(era: "history" | "politics"): QuestionGenerator {
 
 function partyGen(era: "history" | "politics"): QuestionGenerator {
   const rows = elections(era);
-  const topic: QuizTopic = era === "history" ? "history" : "politics";
+  const topic: QuizTopic = "politics";
   return {
     id: era === "history" ? "hist-election-party" : "pol-election-party",
     label: era === "history" ? "Past winning parties" : "Winning parties",
@@ -195,7 +197,7 @@ function mateGen(era: "history" | "politics"): QuestionGenerator {
     const party = winnerParty(e);
     return !!party && !!candidate(e, party)?.runningMate;
   });
-  const topic: QuizTopic = era === "history" ? "history" : "politics";
+  const topic: QuizTopic = "politics";
   return {
     id: era === "history" ? "hist-election-mate" : "pol-election-mate",
     label: "Running mates",
@@ -225,7 +227,7 @@ function mateGen(era: "history" | "politics"): QuestionGenerator {
 }
 
 function runnerGen(): QuestionGenerator {
-  const rows = elections("politics").filter((e) => rankedParties(e.national.byParty).length >= 2);
+  const rows = ELECTIONS.filter((e) => rankedParties(e.national.byParty).length >= 2);
   return {
     id: "pol-election-runner",
     label: "Runners-up",
@@ -254,7 +256,7 @@ function runnerGen(): QuestionGenerator {
 
 function stateResultGen(era: "history" | "politics"): QuestionGenerator {
   const rows = elections(era);
-  const topic: QuizTopic = era === "history" ? "history" : "politics";
+  const topic: QuizTopic = "politics";
   const subjects = rows.flatMap((e) =>
     e.states
       .filter((s) => knownState(s.stateId) && rankedParties(s.votes).length > 0)
@@ -363,9 +365,9 @@ function senatorSubjects(): string[] {
 const senators: QuestionGenerator = {
   id: "civic-senator",
   label: "Senators",
-  topic: "civic",
-  kind: "choice",
-  subjects: () => senatorSubjects(),
+    topic: "politics",
+    kind: "choice",
+    subjects: () => senatorSubjects(),
   build: (id, ctx) => {
     const splitAt = id.indexOf("|");
     const stateId = id.slice(0, splitAt);
@@ -399,9 +401,9 @@ const FEATURED_PARTIES = ["APC", "PDP", "LP", "NNPP", "APGA", "SDP", "ADC", "PRP
 const partyNames: QuestionGenerator = {
   id: "civic-party-name",
   label: "Party names",
-  topic: "civic",
-  kind: "choice",
-  subjects: () => FEATURED_PARTIES.filter((code) => PARTIES[code]?.name),
+    topic: "politics",
+    kind: "choice",
+    subjects: () => FEATURED_PARTIES.filter((code) => PARTIES[code]?.name),
   build: (id, ctx) => {
     const party = PARTIES[id];
     if (!party?.name) return null;
@@ -510,6 +512,54 @@ const houseSeats: QuestionGenerator = {
       hint: "The 2023–2027 House, from the atlas governance file.",
       explanation: `${s.name} has ${seats} seats in the House of Representatives.`,
       learnMoreHref: `/places/${s.slug}`,
+      spotlightStateId: s.id,
+    };
+  },
+};
+
+function igrNaira(stateId: string): number | null {
+  const n = Number(IGR_2024[stateId]?.igr);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+function formatIgr(n: number): string {
+  if (n >= 1e12) return `₦${(n / 1e12).toFixed(1)}tn`;
+  if (n >= 1e9) return `₦${(n / 1e9).toFixed(1)}bn`;
+  return `₦${Math.round(n).toLocaleString("en-NG")}`;
+}
+
+const igrRank: QuestionGenerator = {
+  id: "data-igr-rank",
+  label: "IGR face-off",
+  topic: "civic",
+  kind: "choice",
+  subjects: (ix) => {
+    const ranked = ix.fb.states
+      .flatMap((s) => {
+        const igr = igrNaira(s.id);
+        return igr == null ? [] : [{ id: s.id, igr }];
+      })
+      .sort((a, b) => b.igr - a.igr);
+    return ranked.slice(0, Math.max(0, ranked.length - 3)).map((row) => row.id);
+  },
+  build: (id, ctx) => {
+    const s = ctx.ix.stateById.get(id);
+    const igr = s ? igrNaira(s.id) : null;
+    if (!s || igr == null) return null;
+    const smaller = ctx.ix.fb.states.filter((o) => {
+      const n = igrNaira(o.id);
+      return n != null && n < igr;
+    });
+    const wrong = pickWrong(ctx.rng, smaller.map((o) => o.name), STATE_NAMES, s.name);
+    if (!wrong) return null;
+    return {
+      prompt: "Which of these states raised the most internally generated revenue?",
+      options: textOptions(ctx.rng, s.name, wrong),
+      answerId: s.name,
+      answerLabel: s.name,
+      hint: `About ${formatIgr(igr)} in the latest atlas year.`,
+      explanation: `${s.name} recorded about ${formatIgr(igr)} in IGR, more than the other choices.`,
+      learnMoreHref: "/economy",
       spotlightStateId: s.id,
     };
   },
@@ -661,6 +711,7 @@ export const CONTENT_GENERATORS: QuestionGenerator[] = [
   voterCount,
   voterExtreme,
   houseSeats,
+  igrRank,
   festivals,
   festivalMonths,
   lakes,

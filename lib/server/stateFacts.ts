@@ -1,5 +1,8 @@
-import fs from "fs";
-import path from "path";
+import generalJson from "@/data/compare/states/general.json";
+import demographics2023 from "@/data/compare/states/demographics/2023.json";
+import demographics2016 from "@/data/compare/states/demographics/2016.json";
+import demographics2006 from "@/data/compare/states/demographics/2006.json";
+import economy2024 from "@/data/compare/states/economy/2024.json";
 
 /**
  * Verified per-state facts sourced from the `data/compare` registry.
@@ -35,10 +38,6 @@ type EconomyRow = {
   igr?: number | null;
 };
 
-function loadJson<T>(filePath: string): T {
-  return JSON.parse(fs.readFileSync(filePath, "utf-8")) as T;
-}
-
 function toNumber(value: unknown): number | null {
   if (value === "—" || value === null || value === undefined) return null;
   const n = typeof value === "number" ? value : Number(value);
@@ -56,20 +55,14 @@ function toText(value: unknown): string | null {
  * first so a state whose latest estimate is missing (Nasarawa has no 2023 row)
  * still falls back to its most recent available figure rather than to `null`.
  */
-export function loadStateFacts(root = process.cwd()): Record<string, StateFacts> {
-  const general = loadJson<Record<string, GeneralRow>>(
-    path.join(root, "data/compare/states/general.json")
-  );
+export function loadStateFacts(_root = process.cwd()): Record<string, StateFacts> {
+  const general = generalJson as Record<string, GeneralRow>;
 
   const demographyYears: { year: number; rows: Record<string, DemographicsRow> }[] = [
-    { year: 2023, rows: loadJson(path.join(root, "data/compare/states/demographics/2023.json")) },
-    { year: 2016, rows: loadJson(path.join(root, "data/compare/states/demographics/2016.json")) },
-    { year: 2006, rows: loadJson(path.join(root, "data/compare/states/demographics/2006.json")) },
+    { year: 2023, rows: demographics2023 as Record<string, DemographicsRow> },
+    { year: 2016, rows: demographics2016 as Record<string, DemographicsRow> },
+    { year: 2006, rows: demographics2006 as Record<string, DemographicsRow> },
   ];
-
-  const economy = loadJson<Record<string, EconomyRow>>(
-    path.join(root, "data/compare/states/economy/2024.json")
-  );
 
   const facts: Record<string, StateFacts> = {};
 
@@ -98,11 +91,9 @@ export function loadStateFacts(root = process.cwd()): Record<string, StateFacts>
 
 /** Annual internally generated revenue in naira, used as the fiscal-capacity metric. */
 export function loadStateIgr(
-  root = process.cwd()
+  _root = process.cwd()
 ): Record<string, number> {
-  const rows = loadJson<Record<string, EconomyRow>>(
-    path.join(root, "data/compare/states/economy/2024.json")
-  );
+  const rows = economy2024 as unknown as Record<string, EconomyRow>;
   const out: Record<string, number> = {};
   for (const [stateId, row] of Object.entries(rows)) {
     const value = toNumber(row.igr);

@@ -4,6 +4,7 @@ import { fromUnknownError, jsonError, jsonOk } from "@/lib/api/http";
 import { rateLimit } from "@/lib/api/rateLimit";
 import { requireSession } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
+import { jsonBind } from "@/lib/db/json";
 import { newId, newShortCode } from "@/lib/db/ids";
 import {
   PROJECT_TYPES,
@@ -68,7 +69,7 @@ export async function POST(req: Request) {
         userId: session.user.id,
         title: body.title,
         type: body.type,
-        state: { ...body.state, restorePath: path },
+        state: jsonBind({ ...body.state, restorePath: path }),
         visibility: body.visibility ?? "private",
       })
       .returning();

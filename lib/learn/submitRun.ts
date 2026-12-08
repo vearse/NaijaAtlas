@@ -1,5 +1,6 @@
 import { and, count, desc, eq, gte, max, sum } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
+import { jsonBind } from "@/lib/db/json";
 import { databaseDialect } from "@/lib/env/database";
 import { learnRuns, user } from "@/lib/db/schema";
 import { newId } from "@/lib/db/ids";
@@ -54,18 +55,24 @@ export async function submitLearnRun(
 
   if (extras.submissionKey) {
     const since = new Date(Date.now() - 60_000);
-    const recent = await db.query.learnRuns.findFirst({
-      where: and(
-        eq(learnRuns.userId, userId),
-        gte(learnRuns.createdAt, since)
-      ),
-      orderBy: [desc(learnRuns.createdAt)],
-    });
+    const [recent] = await db
+      .select()
+      .from(learnRuns)
+      .where(
+        and(eq(learnRuns.userId, userId), gte(learnRuns.createdAt, since))
+      )
+      .orderBy(desc(learnRuns.createdAt))
+      .limit(1);
     const tag = recent?.answers?.[0];
     if (recent && tag === extras.submissionKey) {
       return { run: recent, improved: false, duplicate: true };
     }
   }
+
+  const answersPayload =
+    extras.submissionKey != null
+      ? [extras.submissionKey, ...answers]
+      : answers;
 
   const row = {
     id: newId("run"),
@@ -81,18 +88,18 @@ export async function submitLearnRun(
     pct: graded.pct,
     xp: graded.xp,
     bestStreak,
-    answers:
-      extras.submissionKey != null
-        ? [extras.submissionKey, ...answers]
-        : answers,
+    answers: jsonBind(answersPayload),
   };
 
   let run;
   if (databaseDialect() === "mysql") {
     await db.insert(learnRuns).values(row);
-    run = await db.query.learnRuns.findFirst({
-      where: eq(learnRuns.id, row.id),
-    });
+    const [inserted] = await db
+      .select()
+      .from(learnRuns)
+      .where(eq(learnRuns.id, row.id))
+      .limit(1);
+    run = inserted;
   } else {
     const inserted = await db.insert(learnRuns).values(row).returning();
     run = inserted[0];

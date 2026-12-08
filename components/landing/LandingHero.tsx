@@ -20,7 +20,7 @@ const IDLE_MS = 20_000;
 const HEADLINES = [
   {
     lead: "Understand Nigeria.",
-    accent: "Discover every corner.",
+    accent: "Discover every region, state and LGA.",
     href: "/explore",
   },
   {

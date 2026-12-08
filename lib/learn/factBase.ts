@@ -9,6 +9,8 @@ export type QuizCountryFacts = {
   officialName: string | null;
   capital: string | null;
   independence: string | null;
+  /** Date Nigeria became a republic, e.g. "1 October 1963". */
+  republic: string | null;
   currency: string | null;
   timezone: string | null;
   callingCode: string | null;

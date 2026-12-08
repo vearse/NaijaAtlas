@@ -15,7 +15,7 @@ export type HubNavItem = {
 };
 
 /**
- * Section hub chrome — Land · People · Travel · Civic · Economy · Data · Learn
+ * Section hub chrome — Land · People · Travel · Civic · Economy · Data · Play
  *
  */
 export const HUB_NAV: HubNavItem[] = [
@@ -26,7 +26,7 @@ export const HUB_NAV: HubNavItem[] = [
   { id: "civic", label: "Civic", href: "/civic" },
   { id: "economy", label: "Economy", href: "/economy" },
   { id: "data", label: "Data", href: "/data" },
-  { id: "learn", label: "Learn", href: "/learn" },
+  { id: "learn", label: "Play", href: "/learn" },
 ];
 
 export function hubNavItem(id: HubNavId): HubNavItem {

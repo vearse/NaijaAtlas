@@ -2,7 +2,9 @@
 
 import { useState, useMemo, useEffect, useLayoutEffect, useRef } from "react";
 import dynamic from "next/dynamic";
-import SearchSpotlight from "@/components/search/SearchSpotlight";
+import AppSearchOverlay from "@/components/search/AppSearchOverlay";
+import { useLandingSpotlight } from "@/components/landing/useLandingSpotlight";
+import { IconSearch } from "@/components/landing/icons";
 import LensSelect from "@/components/map/LensSelect";
 import MapViewSelect from "@/components/map/MapViewSelect";
 import MapZonesPanel from "@/components/map/MapZonesPanel";
@@ -125,6 +127,7 @@ export default function ExplorerShell({
   const mapFrameRef = useRef<HTMLDivElement>(null);
   const workspaceCaptureRef = useRef<HTMLElement>(null);
   const isMobile = useIsMobile();
+  const appSearch = useLandingSpotlight();
   const mapType = useMapStore((s) => s.mapType);
   const mapCanvasView = useMapStore((s) => s.mapCanvasView);
   const electionResultsYear = useMapStore((s) => s.electionResultsYear);
@@ -171,6 +174,20 @@ export default function ExplorerShell({
       regions={regions}
       lgas={lgas}
     />
+  );
+
+  const mapHeaderActions = (
+    <div className="flex items-center gap-2 shrink-0">
+      {captureShare}
+      <button
+        type="button"
+        aria-label="Search"
+        onClick={appSearch.toggle}
+        className="w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:text-[#006b3f] hover:bg-slate-100 border border-transparent hover:border-slate-200 transition-colors duration-150 active:scale-95"
+      >
+        <IconSearch className="w-[20px] h-[20px]" />
+      </button>
+    </div>
   );
 
   // Runs before UrlSync's effect, so `layers=` / `focus=` in the URL still win.
@@ -228,7 +245,6 @@ export default function ExplorerShell({
 
   const closeMobileSheet = useMapStore((s) => s.closeMobileSheet);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
-  const [searchSpotlightOpen, setSearchSpotlightOpen] = useState(false);
   const [infoModalOpen, setInfoModalOpen] = useState(false);
 
   // The bottom-right map slot rotates between these cards every 15s.
@@ -293,7 +309,7 @@ export default function ExplorerShell({
     >
       <UrlSync defaultMapType={defaultMapType} />
       {preset && (
-        <SectionMapHeader preset={preset} headerActions={captureShare} />
+        <SectionMapHeader preset={preset} headerActions={mapHeaderActions} />
       )}
       {!preset && (
       <>
@@ -307,7 +323,7 @@ export default function ExplorerShell({
               : FULL_ATLAS_CHROME.subtitle,
         }}
         hideFullAtlasLink
-        headerActions={captureShare}
+        headerActions={mapHeaderActions}
         statusSlot={<MapHints variant="status" />}
       />
       <header className="shrink-0 z-20 border-b border-border-subtle/80 bg-surface-card/90 backdrop-blur-xl shadow-sm relative">
@@ -406,7 +422,7 @@ export default function ExplorerShell({
         {isMobile && (
           <button
             type="button"
-            onClick={() => setSearchSpotlightOpen(true)}
+            onClick={appSearch.toggle}
             className="absolute top-2.5 right-3 z-30 lg:hidden flex h-[36px] w-[36px] items-center justify-center rounded-full bg-ng-green text-white shadow-md"
             aria-label="Open search"
           >
@@ -648,11 +664,7 @@ export default function ExplorerShell({
       )}
 
 
-      <SearchSpotlight
-        open={searchSpotlightOpen}
-        onClose={() => setSearchSpotlightOpen(false)}
-        lgas={lgas}
-      />
+      <AppSearchOverlay open={appSearch.open} onClose={appSearch.close} />
 
       <DirectionsModal />
       <ToastStack />

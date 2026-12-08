@@ -13,7 +13,7 @@ import PollingFinderCta from "@/components/landing/PollingFinderCta";
 import OpenCivicSources from "@/components/landing/OpenCivicSources";
 import SponsorsBand from "@/components/landing/SponsorsBand";
 import LandingFooter from "@/components/landing/LandingFooter";
-import LandingSearch from "@/components/landing/LandingSearch";
+import AppSearchOverlay from "@/components/search/AppSearchOverlay";
 import NigeriaHighlights from "@/components/land/NigeriaHighlights";
 import RandomStoryModal from "@/components/land/RandomStoryModal";
 import WikipediaReaderModal from "@/components/map/WikipediaReaderModal";
@@ -60,23 +60,7 @@ export default function LandingPageClient(
     <LandingShell>
       <LandingHeader onSearchOpen={toggle} />
 
-      {open && (
-        <div
-          className="fixed inset-0 z-[55] flex items-start justify-center pt-[14vh] px-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search"
-        >
-          <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={close}
-            aria-hidden
-          />
-          <div className="relative w-full max-w-xl">
-            <LandingSearch spotlightOpen onSpotlightClose={close} />
-          </div>
-        </div>
-      )}
+      <AppSearchOverlay open={open} onClose={close} />
 
       <main className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 pt-10 pb-16">
         <LandingHero

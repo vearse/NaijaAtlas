@@ -37,22 +37,16 @@ const CHALLENGES = [
     href: "/learn/play?mode=capitals",
   },
   {
-    eyebrow: "History",
+    eyebrow: "History and Civic",
     xp: "+ history XP",
-    title: "Nigerian history",
+    title: "History and Civic",
     href: "/learn/play?mode=history",
   },
   {
     eyebrow: "Politics",
     xp: "+ politics XP",
-    title: "Elections challenge",
+    title: "Politics & elections",
     href: "/learn/play?mode=politics",
-  },
-  {
-    eyebrow: "Civic",
-    xp: "+ civic XP",
-    title: "Civic knowledge",
-    href: "/learn/play?mode=civic",
   },
 ];
 
