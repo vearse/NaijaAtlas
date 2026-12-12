@@ -48,7 +48,7 @@ const SpeculationShareMapPreview = forwardRef<HTMLDivElement, Props>(
       const dialog = root?.closest("[role='dialog']");
       if (!root || !dialog) return;
 
-      const onClick = (event: MouseEvent) => {
+      const onClick = (event: Event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
         const button = target.closest("button");
