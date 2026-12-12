@@ -112,7 +112,7 @@ export default function ElectionDistrictPicker({
               Presidential speculation
             </span>
             <span className="text-xs text-text-muted block">
-              Six 2027 tickets · What-if national map
+              Five 2027 tickets · What-if national map
             </span>
           </span>
           <span className="shrink-0 text-slate-400" aria-hidden>

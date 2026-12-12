@@ -53,7 +53,6 @@ export const DEFAULT_SPECULATION_PARTIES = [
   "APC",
   "APM",
   "NDC",
-  "PDP",
 ] as const;
 
 /**

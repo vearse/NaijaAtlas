@@ -1057,13 +1057,9 @@ function NationalResult({
         url={shareOpen ? shareUrl() : ""}
         onClose={() => setShareOpen(false)}
         aggregate={aggregate}
+        states={states}
         winnerParty={leader?.party ?? null}
         winnerShare={leader?.share ?? null}
-        partyIcon={
-          presidential.candidates.find(
-            (ticket) => ticket.party.abbreviation === leader?.party
-          )?.party.icon ?? null
-        }
       />
     </div>
   );
@@ -1117,7 +1113,7 @@ export default function SpeculationPanel({
       : defaultSpeculationLineup()
   );
   const selectStatesOnMap = useMapStore((s) => s.selectStates);
-  const [inputScope, setInputScope] = useState<SpeculationInputScope>("state");
+  const [inputScope, setInputScope] = useState<SpeculationInputScope>("region");
   const [editingRegion, setEditingRegion] = useState<string | null>(null);
 
   useEffect(() => {
@@ -1297,7 +1293,7 @@ export default function SpeculationPanel({
           <p className="text-xs text-text-muted mt-1">
             {isCustomEdit
               ? `Keep APC, NDC & ADC — add or remove others (${MIN_SPECULATION_PARTIES}–${MAX_SPECULATION_PARTIES} total).`
-              : "Start with six tickets, then pick states on the map and set turnout and vote share."}
+              : "Start with five tickets, then pick states on the map and set turnout and vote share."}
           </p>
         </div>
         <div className="flex-1 overflow-y-auto p-4 space-y-4">

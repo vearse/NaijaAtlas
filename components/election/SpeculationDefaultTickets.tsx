@@ -51,7 +51,7 @@ export default function SpeculationDefaultTickets({
   return (
     <section className="space-y-3">
       <p className="text-xs text-text-secondary">
-        These six tickets are the default scenario. NDC inherits Labour Party
+        These five tickets are the default scenario. NDC inherits Labour Party
         (LP) vote shares from the 2023 presidential result, and ADC inherits
         PDP, for baselines and turnout hints.
       </p>

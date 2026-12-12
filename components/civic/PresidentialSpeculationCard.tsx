@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const FEATURES = [
   {
-    title: "Six default tickets",
-    body: "AAC, ADC, APC, APM, NDC, and PDP — expand any ticket or open the full INEC list.",
+    title: "Five default tickets",
+    body: "AAC, ADC, APC, APM, and NDC — expand any ticket or open the full INEC list.",
   },
   {
     title: "Set turnout and shares",

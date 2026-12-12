@@ -1,43 +1,42 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import PartyIcon from "@/components/election/PartyIcon";
 import ShortenShareButton from "@/components/links/ShortenShareButton";
-import SpeculationShareMapPreview from "@/components/election/SpeculationShareMapPreview";
+import SpeculationShareMapPreview, { shareMapToPngBlob } from "@/components/election/SpeculationShareMapPreview";
 import { useSession } from "@/lib/auth/client";
 import { createShortLinkClient } from "@/lib/links/createShortLinkClient";
-import { colorForParty } from "@/lib/speculation/constants";
 import { formatShare } from "@/lib/election/zoneAggregate";
 import type { NationalAggregate } from "@/lib/speculation/types";
+import type { StateLocation } from "@/types/location";
 
 export default function ShareScenarioModal({
   open,
   url,
   onClose,
   aggregate = null,
+  states = [],
   winnerParty = null,
   winnerShare = null,
-  partyIcon = null,
 }: {
   open: boolean;
   url: string;
   onClose: () => void;
   aggregate?: NationalAggregate | null;
+  states?: StateLocation[];
   winnerParty?: string | null;
   winnerShare?: number | null;
-  partyIcon?: string | null;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const { data: session } = useSession();
   const signedIn = Boolean(session?.user);
-  const [copied, setCopied] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState<"link" | "text" | "image" | null>(null);
+  const [busy, setBusy] = useState<"link" | "text" | "image" | null>(null);
   const [copyError, setCopyError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) {
-      setCopied(false);
+      setCopied(null);
       setCopyError(null);
       return;
     }
@@ -55,28 +54,70 @@ export default function ShareScenarioModal({
   const winner = winnerParty ?? aggregate?.leader?.party ?? null;
   const share = winnerShare ?? aggregate?.leader?.share ?? null;
 
-  const copyLink = async () => {
+  const resolveUrl = async () => {
+    if (!signedIn) return url;
+    const result = await createShortLinkClient(url, "Election speculation");
+    if (!result.ok) throw new Error(result.error);
+    return result.url;
+  };
+
+  const shareMessage = async () => {
+    const shareUrl = await resolveUrl();
+    const winnerText = winner
+      ? ` My current projected winner is ${winner}${share != null ? ` (${formatShare(share)})` : ""}.`
+      : "";
+    const text = `I just created my 2027 election scenario on NaijaAtlas.${winnerText} ${shareUrl}`;
+    return { text, shareUrl };
+  };
+
+  const copyShareText = async () => {
     setCopyError(null);
-    setBusy(true);
+    setBusy("text");
     try {
-      let text = url;
-      if (signedIn) {
-        const result = await createShortLinkClient(url, "Election speculation");
-        if (!result.ok) throw new Error(result.error);
-        text = result.url;
-      }
+      const { text, shareUrl } = await shareMessage();
       await navigator.clipboard.writeText(text);
-      if (inputRef.current) inputRef.current.value = text;
-      setCopied(true);
+      if (inputRef.current) inputRef.current.value = shareUrl;
+      setCopied("text");
     } catch (error) {
-      setCopyError(
-        error instanceof Error ? error.message : "Could not copy link."
-      );
-      inputRef.current?.focus();
-      inputRef.current?.select();
-      setCopied(false);
+      setCopyError(error instanceof Error ? error.message : "Could not copy.");
+      setCopied(null);
     } finally {
-      setBusy(false);
+      setBusy(null);
+    }
+  };
+
+  const copyImage = async () => {
+    setCopyError(null);
+    setBusy("image");
+    try {
+      if (!previewRef.current) throw new Error("Map preview is not ready.");
+      const blob = await shareMapToPngBlob(previewRef.current);
+
+      const clipboardItemCtor = (window as unknown as { ClipboardItem?: typeof ClipboardItem }).ClipboardItem;
+      if (navigator.clipboard?.write && clipboardItemCtor) {
+        try {
+          await navigator.clipboard.write([new clipboardItemCtor({ "image/png": blob })]);
+          setCopied("image");
+          return;
+        } catch {
+          // fall through to download
+        }
+      }
+
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "naijaatlas-2027-scenario.png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+      setCopied("image");
+      setCopyError("Image downloaded (clipboard image not supported here).");
+    } catch (error) {
+      setCopyError(error instanceof Error ? error.message : "Could not copy image.");
+      setCopied(null);
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -97,10 +138,7 @@ export default function ShareScenarioModal({
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2
-                id="share-scenario-title"
-                className="text-lg font-bold text-text-primary"
-              >
+              <h2 id="share-scenario-title" className="text-lg font-bold text-text-primary">
                 Share scenario
               </h2>
               <p className="mt-1 text-xs text-text-muted">
@@ -118,54 +156,15 @@ export default function ShareScenarioModal({
           </div>
 
           {aggregate && (
-            <div className="mt-4 overflow-hidden rounded-xl border border-border-subtle bg-slate-50">
+            <div className="mt-4">
               <SpeculationShareMapPreview
+                ref={previewRef}
                 aggregate={aggregate}
-                className="aspect-[4/3] w-full"
+                states={states}
+                winnerParty={winner}
+                winnerShare={share}
+                className="w-full"
               />
-              <div className="flex items-center justify-between gap-3 border-t border-border-subtle bg-white px-3 py-3">
-                <div className="flex min-w-0 items-center gap-2">
-                  {winner ? (
-                    <>
-                      <PartyIcon
-                        icon={partyIcon}
-                        abbreviation={winner}
-                        size="md"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-text-muted">
-                          Scenario winner
-                        </p>
-                        <p
-                          className="truncate text-sm font-bold"
-                          style={{ color: colorForParty(winner) }}
-                        >
-                          {winner}
-                        </p>
-                        {share != null && (
-                          <p className="text-[10px] tabular-nums text-text-muted">
-                            {formatShare(share)} of projected votes
-                          </p>
-                        )}
-                      </div>
-                    </>
-                  ) : (
-                    <p className="text-sm text-text-muted">No winner yet</p>
-                  )}
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <Image
-                    src="/logo.jpeg"
-                    alt="Naija Atlas"
-                    width={28}
-                    height={28}
-                    className="h-7 w-7 rounded-md border border-emerald-600/25 object-cover"
-                  />
-                  <span className="text-xs font-extrabold tracking-tight text-primary">
-                    NaijaAtlas
-                  </span>
-                </div>
-              </div>
             </div>
           )}
 
@@ -179,9 +178,7 @@ export default function ShareScenarioModal({
           />
 
           <div className="mt-4 space-y-3">
-            {!signedIn && (
-              <ShortenShareButton path={url} label="Election speculation" />
-            )}
+            {!signedIn && <ShortenShareButton path={url} label="Election speculation" />}
             <div className="flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
@@ -192,14 +189,22 @@ export default function ShareScenarioModal({
               </button>
               <button
                 type="button"
-                disabled={busy}
-                onClick={() => void copyLink()}
+                disabled={busy !== null}
+                onClick={() => void copyImage()}
+                className="rounded-xl border border-primary/20 bg-white px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/5 disabled:opacity-60"
+              >
+                {copied === "image" ? "Image copied" : busy === "image" ? "Copying…" : "Copy image"}
+              </button>
+              <button
+                type="button"
+                disabled={busy !== null}
+                onClick={() => void copyShareText()}
                 className="rounded-xl bg-primary-container px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary disabled:opacity-60"
               >
-                {copied ? "Link copied" : busy ? "Copying…" : "Copy link"}
+                {copied === "text" ? "Copied" : busy === "text" ? "Copying…" : "Share"}
               </button>
             </div>
-            {copyError && <p className="text-xs text-rose-700">{copyError}</p>}
+            {copyError && <p className="text-xs text-amber-700">{copyError}</p>}
           </div>
         </div>
       </div>

@@ -206,7 +206,7 @@ export default function ElectionPanel({
   const sheetSubtitle = speculationPanel
     ? speculationPhase === "result"
       ? "National scenario · Projected from the 2023 register"
-      : "Six tickets · State-by-state projection"
+      : "Five tickets · State-by-state projection"
     : resultsMapActive && resultsYear && presidentialResults
       ? `State-by-state · ${presidentialResults.election.declaredBy}`
       : inDistrictPhase

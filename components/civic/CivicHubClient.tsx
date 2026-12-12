@@ -260,7 +260,7 @@ export default function CivicHubClient(data: CivicHubData) {
           id="speculate"
           eyebrow="Scenario builder"
           title="Presidential speculation"
-          lede="A what-if workspace for the presidential map. Six 2027 tickets by default (NDC uses 2023 LP shares), set turnout and vote share state by state, and share the result. It is a projection tool, not a forecast."
+          lede="A what-if workspace for the presidential map. Five 2027 tickets by default (NDC uses 2023 LP shares, ADC uses PDP shares), set turnout and vote share state by state, and share the result. It is a projection tool, not a forecast."
         >
           <PresidentialSpeculationCard />
         </HubSection>
