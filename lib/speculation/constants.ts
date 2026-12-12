@@ -59,9 +59,11 @@ export const DEFAULT_SPECULATION_PARTIES = [
 /**
  * Older presidential results may use a different party key than the 2027 ticket.
  * NDC (Obi) should inherit Labour Party totals from 2023.
+ * ADC should inherit PDP totals from 2023 the same way.
  */
 export const HISTORICAL_VOTE_ALIASES: Record<string, readonly string[]> = {
   NDC: ["LP"],
+  ADC: ["PDP"],
 };
 
 export function historicalResultKeysForParties(parties: string[]): Set<string> {
@@ -76,10 +78,14 @@ export function historicalResultKeysForParties(parties: string[]): Set<string> {
 
 export function historicalVotesForParty(
   votes: Record<string, number>,
-  party: string
+  party: string,
+  lineup?: readonly string[]
 ): number {
   let total = votes[party] ?? 0;
+  const onBallot = lineup ? new Set(lineup) : null;
   for (const alias of HISTORICAL_VOTE_ALIASES[party] ?? []) {
+    // Keep a party's own 2023 votes when that party is also on the scenario ballot.
+    if (onBallot?.has(alias)) continue;
     total += votes[alias] ?? 0;
   }
   return total;

@@ -121,18 +121,24 @@ function emptyVoteRecord(parties: string[]): Record<string, number> {
   return Object.fromEntries(partyVoteKeys(parties).map((p) => [p, 0]));
 }
 
-function actualWinner(row: PresidentialStateResult | undefined): string {
+function actualWinner(
+  row: PresidentialStateResult | undefined,
+  parties?: string[]
+): string {
   if (!row) return OTHERS_PARTY;
-  let winner = OTHERS_PARTY;
-  let max = -1;
-  for (const [party, votes] of Object.entries(row.votes)) {
-    if (party === OTHERS_PARTY) continue;
-    if (votes > max) {
-      max = votes;
-      winner = party;
+  if (!parties || parties.length === 0) {
+    let winner = OTHERS_PARTY;
+    let max = -1;
+    for (const [party, votes] of Object.entries(row.votes)) {
+      if (party === OTHERS_PARTY) continue;
+      if (votes > max) {
+        max = votes;
+        winner = party;
+      }
     }
+    return winner;
   }
-  return winner;
+  return unsetFallbackWinner(row, parties);
 }
 
 /**
@@ -145,7 +151,7 @@ export function unsetFallbackWinner(
 ): string {
   const votes = emptyVoteRecord(parties);
   for (const party of parties) {
-    votes[party] = historicalVotesForParty(row.votes, party);
+    votes[party] = historicalVotesForParty(row.votes, party, parties);
   }
   votes[OTHERS_PARTY] = row.votes[OTHERS_PARTY] ?? 0;
   const consumed = historicalResultKeysForParties(parties);
@@ -213,7 +219,7 @@ export function computeStateOutcome(input: {
     let bestVotes = -1;
     for (const party of tieParties) {
       const votes = actual2023
-        ? historicalVotesForParty(actual2023.votes, party)
+        ? historicalVotesForParty(actual2023.votes, party, parties)
         : 0;
       if (votes > bestVotes) {
         bestVotes = votes;
@@ -259,7 +265,7 @@ export function prefillSharesFrom2023(
   for (const party of parties) {
     shares[party] = round1(
       clamp(
-        (historicalVotesForParty(row.votes, party) / row.validVotes) * 100,
+        (historicalVotesForParty(row.votes, party, parties) / row.validVotes) * 100,
         0,
         100
       )
@@ -418,17 +424,20 @@ export function aggregateNational(input: {
   const actualTotal =
     results2023.national.validVotes ||
     results2023.states.reduce((total, row) => total + row.validVotes, 0);
-  const actualNational = results2023.national.byParty;
-  for (const [party, votes] of Object.entries(actualNational)) {
-    if (party !== OTHERS_PARTY && parties.includes(party)) {
-      actualVotesByParty[party] += votes;
-    } else {
+  for (const row of results2023.states) {
+    for (const party of parties) {
+      actualVotesByParty[party] += historicalVotesForParty(row.votes, party, parties);
+    }
+    actualVotesByParty[OTHERS_PARTY] += row.votes[OTHERS_PARTY] ?? 0;
+    const consumed = historicalResultKeysForParties(parties);
+    for (const [party, votes] of Object.entries(row.votes)) {
+      if (consumed.has(party)) continue;
       actualVotesByParty[OTHERS_PARTY] += votes;
     }
   }
   const actualStatesWon = emptyStatesWon(parties);
   for (const row of results2023.states) {
-    const winner = actualWinner(row);
+    const winner = actualWinner(row, parties);
     if (actualStatesWon[winner]) actualStatesWon[winner].push(row.stateId);
   }
   const actualShareByParty = Object.fromEntries(

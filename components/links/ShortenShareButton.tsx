@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSession } from "@/lib/auth/client";
 import { useAuthUi } from "@/components/auth/AuthProvider";
+import { createShortLinkClient } from "@/lib/links/createShortLinkClient";
 
 type Props = {
   /** Absolute or relative map share URL / path. */
@@ -31,23 +32,14 @@ export default function ShortenShareButton({
     }
     setBusy(true);
     try {
-      const res = await fetch("/api/links", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path, label }),
-      });
-      const data = (await res.json()) as {
-        error?: string;
-        link?: { code: string };
-      };
-      if (!res.ok || !data.link) {
-        setError(data.error ?? "Could not create short link.");
+      const result = await createShortLinkClient(path, label);
+      if (!result.ok) {
+        setError(result.error);
         return;
       }
-      const url = `${window.location.origin}/s/${data.link.code}`;
-      setShortUrl(url);
+      setShortUrl(result.url);
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(result.url);
         setCopied(true);
         window.setTimeout(() => setCopied(false), 2000);
       } catch {

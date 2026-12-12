@@ -33,6 +33,9 @@ import {
 import type { PresidentialBundle } from "@/types/politics";
 import SpeculationDefaultTickets from "./SpeculationDefaultTickets";
 import ShareScenarioModal from "./ShareScenarioModal";
+import SpeculationInputScopeTabs, {
+  type SpeculationInputScope,
+} from "./SpeculationInputScopeTabs";
 import { encodeScenario } from "@/lib/speculation/codec";
 import type {
   NationalAggregate,
@@ -77,6 +80,282 @@ function latestStateRow(
   stateId: string
 ) {
   return results.states.find((row) => row.stateId === stateId);
+}
+
+function ShareGlyph() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      aria-hidden
+      className="h-4 w-4"
+    >
+      <path d="M13 4.5a2.5 2.5 0 11.9 1.9l-5.2 2.6a2.5 2.5 0 010 1.9l5.2 2.6a2.5 2.5 0 11-.8 1.6l-5.2-2.6a2.5 2.5 0 110-5.1l5.2-2.6A2.5 2.5 0 0113 4.5z" />
+    </svg>
+  );
+}
+
+function regionBaselineShares(
+  data: SpeculationData,
+  stateIds: string[],
+  parties: string[]
+): SpeculationShares {
+  const totals = Object.fromEntries(parties.map((party) => [party, 0]));
+  let valid = 0;
+  for (const stateId of stateIds) {
+    const row = latestStateRow(data.latestResults, stateId);
+    if (!row || row.validVotes <= 0) continue;
+    valid += row.validVotes;
+    for (const party of parties) {
+      totals[party] += historicalVotesForParty(row.votes, party, parties);
+    }
+  }
+  if (valid <= 0) {
+    return Object.fromEntries(parties.map((party) => [party, 0]));
+  }
+  const shares: SpeculationShares = {};
+  for (const party of parties) {
+    shares[party] = round1(clamp((totals[party] / valid) * 100, 0, 100));
+  }
+  let sum = parties.reduce((total, party) => total + (shares[party] ?? 0), 0);
+  if (sum > 100) {
+    for (const party of parties) {
+      shares[party] = round1(((shares[party] ?? 0) / sum) * 100);
+    }
+  }
+  return shares;
+}
+
+function RegionEditor({
+  regionName,
+  stateIds,
+  states,
+  data,
+  stateInputs,
+  onBack,
+  onSave,
+  onClear,
+}: {
+  regionName: string;
+  stateIds: string[];
+  states: StateLocation[];
+  data: SpeculationData;
+  stateInputs: Record<string, SpeculationStateInput>;
+  onBack: () => void;
+  onSave: (turnout: number, shares: SpeculationShares) => void;
+  onClear: () => void;
+}) {
+  const parties = useSpeculationStore((s) => s.parties);
+  const registeredYear = currentRegisteredYear(data.registeredVotersByYear);
+  const registeredVoters = stateIds.reduce(
+    (total, stateId) =>
+      total + (data.registeredVotersByYear[registeredYear]?.states[stateId] ?? 0),
+    0
+  );
+  const turnouts = stateIds
+    .map((stateId) =>
+      computeDefaultTurnout(
+        stateId,
+        data.resultsByYear,
+        data.registeredVotersByYear
+      )
+    )
+    .filter((value): value is number => value != null);
+  const defaultTurnout = turnouts.length
+    ? round1(turnouts.reduce((total, value) => total + value, 0) / turnouts.length)
+    : 30;
+  const saved = stateIds
+    .map((stateId) => stateInputs[stateId])
+    .find((input) => input != null);
+  const [turnout, setTurnout] = useState<number | "">(
+    saved?.turnout ?? defaultTurnout
+  );
+  const [shares, setShares] = useState<SpeculationShares>(
+    saved?.shares ?? regionBaselineShares(data, stateIds, parties)
+  );
+  const numericTurnout = typeof turnout === "number" ? turnout : 0;
+  const validation = validateShares(shares);
+  const totalVotes =
+    registeredVoters > 0
+      ? Math.round((registeredVoters * numericTurnout) / 100)
+      : 0;
+  const anySaved = stateIds.some((stateId) => stateInputs[stateId]);
+
+  const save = () => {
+    if (validation.ok !== true) return;
+    if (!Number.isFinite(numericTurnout) || numericTurnout < 1) return;
+    onSave(
+      round1(clamp(numericTurnout, 1, 100)),
+      Object.fromEntries(
+        parties.map((party) => [party, round1(shares[party] ?? 0)])
+      )
+    );
+  };
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="shrink-0 border-b border-border-subtle bg-surface-card p-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="text-xs font-semibold text-primary hover:underline"
+        >
+          ← Back to regions
+        </button>
+        <h2 className="mt-2 text-lg font-bold text-text-primary">{regionName}</h2>
+        <p className="mt-1 text-xs text-text-muted">
+          This split is copied onto all {stateIds.length} states. Each state
+          keeps its own voters&apos; register, so the vote totals differ.
+        </p>
+      </div>
+      <div className="flex-1 space-y-5 overflow-y-auto p-4">
+        <section className="rounded-xl border border-border-subtle bg-slate-50 p-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-text-muted">
+              Region register · {registeredYear}
+            </p>
+            <p className="text-sm font-semibold tabular-nums text-text-primary">
+              {formatVotes(registeredVoters)}
+            </p>
+          </div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <p className="text-[10px] font-bold uppercase tracking-wide text-text-muted">
+              Projected valid votes
+            </p>
+            <p className="text-sm font-semibold tabular-nums text-primary">
+              {formatVotes(totalVotes)}
+            </p>
+          </div>
+        </section>
+        <section className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="region-turnout" className="text-label-caps text-text-muted">
+              Turnout
+            </label>
+            <div className="flex items-center gap-1">
+              <input
+                id="region-turnout-number"
+                type="number"
+                min={1}
+                max={100}
+                step={0.1}
+                value={turnout}
+                onChange={(event) =>
+                  setTurnout(
+                    event.target.value === "" ? "" : Number(event.target.value)
+                  )
+                }
+                className="w-20 rounded-lg border border-border-subtle bg-white px-2 py-1 text-right text-sm tabular-nums text-text-primary"
+              />
+              <span className="text-sm text-text-muted">%</span>
+            </div>
+          </div>
+          <input
+            id="region-turnout"
+            type="range"
+            min={1}
+            max={100}
+            step={0.1}
+            value={clamp(numericTurnout || 1, 1, 100)}
+            onChange={(event) => setTurnout(Number(event.target.value))}
+            className="w-full accent-[#008751]"
+          />
+        </section>
+        <section className="space-y-2">
+          <div className="flex items-center justify-between">
+            <p className="text-label-caps text-text-muted">Vote share</p>
+            <button
+              type="button"
+              onClick={() => {
+                setShares(regionBaselineShares(data, stateIds, parties));
+                setTurnout(defaultTurnout);
+              }}
+              className="text-[11px] font-semibold text-primary hover:underline"
+            >
+              Use 2023 shares
+            </button>
+          </div>
+          <ul className="space-y-2">
+            {parties.map((party) => (
+              <li
+                key={party}
+                className="flex items-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-3 py-2"
+              >
+                <span
+                  className="h-7 w-1 shrink-0 rounded-full"
+                  style={{ backgroundColor: colorForParty(party) }}
+                  aria-hidden
+                />
+                <p className="min-w-0 flex-1 text-sm font-semibold text-text-primary">
+                  {party}
+                </p>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  step={0.1}
+                  value={shares[party] ?? 0}
+                  onChange={(event) =>
+                    setShares((prev) => ({
+                      ...prev,
+                      [party]: Number(event.target.value),
+                    }))
+                  }
+                  className="w-20 rounded-lg border border-border-subtle bg-white px-2 py-1 text-right text-sm tabular-nums text-text-primary"
+                  aria-label={`${party} share`}
+                />
+                <span className="text-sm text-text-muted">%</span>
+              </li>
+            ))}
+          </ul>
+          <div
+            className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs ${
+              validation.ok
+                ? "bg-slate-50 text-text-secondary"
+                : "border border-red-200 bg-red-50 text-red-800"
+            }`}
+          >
+            <span>{validation.error ?? "Remainder goes to Others"}</span>
+            <span className="font-semibold tabular-nums">
+              {validation.ok
+                ? `${OTHERS_LABEL} ${formatShare(validation.others)}`
+                : `${formatShare(validation.sum)} used`}
+            </span>
+          </div>
+        </section>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={save}
+            disabled={!validation.ok || numericTurnout < 1}
+            className="rounded-xl bg-primary-container px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            Save region
+          </button>
+          {anySaved && (
+            <button
+              type="button"
+              onClick={onClear}
+              className="rounded-xl border border-border-subtle px-3 py-2 text-sm font-semibold text-text-secondary hover:bg-slate-50"
+            >
+              Clear region
+            </button>
+          )}
+        </div>
+        <p className="text-[11px] text-text-muted">
+          States:{" "}
+          {regionStatesLabel(states, stateIds)}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function regionStatesLabel(states: StateLocation[], stateIds: string[]) {
+  return stateIds
+    .map((id) => states.find((state) => state.id === id)?.name ?? id)
+    .join(", ");
 }
 
 function actualWinnerLabel(
@@ -272,7 +551,7 @@ function StateEditor({
           <ul className="space-y-2">
             {partiesByShare.map((party) => {
               const baseShare = row?.validVotes
-                ? (historicalVotesForParty(row.votes, party) / row.validVotes) *
+                ? (historicalVotesForParty(row.votes, party, parties) / row.validVotes) *
                   100
                 : null;
               return (
@@ -292,9 +571,15 @@ function StateEditor({
                     {baseShare != null && (
                       <p className="text-[10px] text-text-muted">
                         2023: {formatShare(baseShare)}
-                        {party === "NDC" && (row?.votes.LP ?? 0) > 0
+                        {party === "NDC" &&
+                        (row?.votes.LP ?? 0) > 0 &&
+                        !parties.includes("LP")
                           ? " · from LP"
-                          : ""}
+                          : party === "ADC" &&
+                              (row?.votes.PDP ?? 0) > 0 &&
+                              !parties.includes("PDP")
+                            ? " · from PDP"
+                            : ""}
                       </p>
                     )}
                   </div>
@@ -385,6 +670,7 @@ interface NationalResultProps {
   onRandomizeAll: () => void;
   onToggleUse2023: (value: boolean) => void;
   onReset: () => void;
+  presidential: PresidentialBundle;
 }
 
 function NationalResult({
@@ -399,6 +685,7 @@ function NationalResult({
   onRandomizeAll,
   onToggleUse2023,
   onReset,
+  presidential,
 }: NationalResultProps) {
   const [shareOpen, setShareOpen] = useState(false);
   const parties = scenario.parties;
@@ -492,9 +779,19 @@ function NationalResult({
             {setCount}/{states.length} states set
           </span>
         </div>
-        <h2 className="text-lg font-bold text-text-primary mt-2">
-          {leader ? `${leaderName} leads` : "Add states to see a result"}
-        </h2>
+        <div className="mt-2 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-text-primary">
+            {leader ? `${leaderName} leads` : "Add states to see a result"}
+          </h2>
+          <button
+            type="button"
+            onClick={() => setShareOpen(true)}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border-subtle text-text-secondary hover:bg-slate-50 hover:text-primary"
+            aria-label="Share scenario"
+          >
+            <ShareGlyph />
+          </button>
+        </div>
         <p className="text-xs text-text-muted mt-1">
           {leader
             ? `${formatShare(leader.share)} of projected votes · ${formatShare(
@@ -727,8 +1024,9 @@ function NationalResult({
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className="rounded-xl bg-primary-container px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary-container px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary"
           >
+            <ShareGlyph />
             Share scenario
           </button>
           <button
@@ -758,6 +1056,14 @@ function NationalResult({
         open={shareOpen}
         url={shareOpen ? shareUrl() : ""}
         onClose={() => setShareOpen(false)}
+        aggregate={aggregate}
+        winnerParty={leader?.party ?? null}
+        winnerShare={leader?.share ?? null}
+        partyIcon={
+          presidential.candidates.find(
+            (ticket) => ticket.party.abbreviation === leader?.party
+          )?.party.icon ?? null
+        }
       />
     </div>
   );
@@ -811,6 +1117,8 @@ export default function SpeculationPanel({
       : defaultSpeculationLineup()
   );
   const selectStatesOnMap = useMapStore((s) => s.selectStates);
+  const [inputScope, setInputScope] = useState<SpeculationInputScope>("state");
+  const [editingRegion, setEditingRegion] = useState<string | null>(null);
 
   useEffect(() => {
     if (!selectedStateId) return;
@@ -903,6 +1211,37 @@ export default function SpeculationPanel({
     showResult,
   ]);
 
+  if (phase === "list" && editingRegion) {
+    const regionStates = states.filter(
+      (state) => (state.regionName || "Other") === editingRegion
+    );
+    const regionStateIds = regionStates.map((state) => state.id);
+    return (
+      <RegionEditor
+        regionName={editingRegion}
+        stateIds={regionStateIds}
+        states={states}
+        data={data}
+        stateInputs={stateInputs}
+        onBack={() => setEditingRegion(null)}
+        onSave={(turnout, shares) => {
+          mergeStates(
+            regionStateIds.map((stateId) => ({
+              stateId,
+              turnout,
+              shares,
+            }))
+          );
+          setEditingRegion(null);
+        }}
+        onClear={() => {
+          for (const stateId of regionStateIds) clearState(stateId);
+          setEditingRegion(null);
+        }}
+      />
+    );
+  }
+
   if (phase === "editor" && selectedStateId) {
     return (
       <StateEditor
@@ -932,6 +1271,7 @@ export default function SpeculationPanel({
         onRandomizeAll={randomizeAllStates}
         onToggleUse2023={setUse2023ForUnset}
         onReset={resetScenario}
+        presidential={presidential}
       />
     );
   }
@@ -1041,9 +1381,18 @@ export default function SpeculationPanel({
             {setCount}/{states.length} states set
           </span>
         </div>
-        <h2 className="text-lg font-bold text-text-primary mt-2">
-          Build your scenario
-        </h2>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold text-text-primary">
+            Build your scenario
+          </h2>
+          <SpeculationInputScopeTabs
+            value={inputScope}
+            onChange={(next) => {
+              setInputScope(next);
+              setEditingRegion(null);
+            }}
+          />
+        </div>
         <p className="text-xs text-text-muted mt-1">
           Projected valid votes:{" "}
           <span className="font-semibold text-text-primary">
@@ -1113,7 +1462,35 @@ export default function SpeculationPanel({
           </span>
         </label>
 
-        {regions.map((region) => (
+        {inputScope === "region"
+          ? regions.map((region) => {
+              const group = stateGroups.get(region) ?? [];
+              const setInRegion = group.filter((state) => stateInputs[state.id]).length;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => {
+                    setEditingRegion(region);
+                    selectStatesOnMap(group.map((state) => state.id));
+                  }}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-border-subtle bg-surface-card px-3 py-3 text-left hover:bg-slate-50"
+                >
+                  <span>
+                    <span className="block text-sm font-semibold text-text-primary">
+                      {region}
+                    </span>
+                    <span className="block text-[11px] text-text-muted">
+                      One turnout and share split, applied to every state
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-xs font-semibold tabular-nums text-text-secondary">
+                    {setInRegion}/{group.length}
+                  </span>
+                </button>
+              );
+            })
+          : regions.map((region) => (
           <section key={region} className="space-y-1.5">
             <h3 className="text-[10px] font-bold uppercase tracking-wider text-text-muted">
               {region}

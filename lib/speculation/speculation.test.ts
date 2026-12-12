@@ -153,6 +153,36 @@ test("NDC inherits LP vote totals from 2023", () => {
   assert.equal(shares.NDC, 40);
 });
 
+test("ADC inherits PDP vote totals from 2023", () => {
+  const adcParties = ["APC", "ADC", "NDC", "NNPP", "APGA", "AAC"];
+  const row = {
+    stateId: "NG-LA",
+    votes: { APC: 30, PDP: 40, LP: 15, NNPP: 5, others: 10 },
+    validVotes: 100,
+  } as const;
+  const shares = prefillSharesFrom2023(
+    { ...row, name: "Lagos", percentOnly: false },
+    adcParties
+  );
+  assert.equal(shares.ADC, 40);
+});
+
+test("ADC keeps its own votes when PDP is also on the ballot", () => {
+  const both = ["APC", "PDP", "NDC", "NNPP", "APGA", "ADC"];
+  const row = {
+    stateId: "NG-LA",
+    votes: { APC: 30, PDP: 40, LP: 15, NNPP: 5, others: 10 },
+    validVotes: 100,
+  } as const;
+  const shares = prefillSharesFrom2023(
+    { ...row, name: "Lagos", percentOnly: false },
+    both
+  );
+  assert.equal(shares.ADC, 0);
+  assert.equal(shares.PDP, 40);
+  assert.equal(shares.NDC, 15);
+});
+
 test("turnout default averages the two most recent elections", () => {
   // 2023: 100/1000 = 10%; 2019: 200/1000 = 20%; average = 15%.
   assert.equal(computeDefaultTurnout("NG-AB", resultsByYear, registeredByYear), 15);
