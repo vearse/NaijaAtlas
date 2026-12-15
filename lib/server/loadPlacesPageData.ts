@@ -550,7 +550,7 @@ function stateDossier(state: PlacesDirectoryStateRow): PlacesDossier {
       },
     ],
     dossierLinks: [
-      { label: "Elections & polling units", icon: "how_to_vote", href: "/civic", tone: "bg-emerald-50 text-[#008751]" },
+      { label: "Elections & polling units", icon: "how_to_vote", href: "/civic", tone: "bg-emerald-50 text-[#007345]" },
       { label: "Land, terrain & waters", icon: "landscape", href: "/land", tone: "bg-sky-50 text-[#0284c7]" },
       { label: "People & languages", icon: "group", href: "/people", tone: "bg-amber-50 text-[#d97706]" },
       { label: "Economy & fiscal output", icon: "finance", href: "/economy", tone: "bg-lime-50 text-[#4d7c0f]" },
@@ -655,7 +655,7 @@ function buildSpotlight(
           },
         ],
         dossierLinks: [
-          { label: "Tours & heritage sites", icon: "flight", href: "/travel", tone: "bg-emerald-50 text-[#008751]" },
+          { label: "Tours & heritage sites", icon: "flight", href: "/travel", tone: "bg-emerald-50 text-[#007345]" },
           { label: "Ports & fiscal output", icon: "finance", href: "/economy", tone: "bg-sky-50 text-[#0284c7]" },
           { label: "Demographics & languages", icon: "group", href: "/people", tone: "bg-amber-50 text-[#d97706]" },
         ],

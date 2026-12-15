@@ -16,7 +16,7 @@ export const METRO_VIBES: MetroVibeMeta[] = [
     label: "Megacities",
     icon: "🏙",
     tagline: "Skylines, nightlife and the pace of power.",
-    accent: "#008751",
+    accent: "#007345",
     wash: "from-emerald-50",
   },
   {

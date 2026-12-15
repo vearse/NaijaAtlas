@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export default function LandingShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-surface-base text-text-primary font-landing font-body-md antialiased relative overflow-x-hidden selection:bg-primary-container selection:text-white">
+    <div className="min-h-screen bg-surface-base text-text-primary-container font-landing font-body-md antialiased relative overflow-x-hidden selection:bg-primary-container selection:text-white">
       <div
         className="fixed inset-0 pointer-events-none landing-topo-grid z-0 opacity-80"
         style={{

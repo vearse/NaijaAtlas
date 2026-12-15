@@ -23,7 +23,7 @@ export default function HubShell({
 }) {
   return (
     <div
-      className={`min-h-screen ${CANVAS[canvas]} text-text-primary font-landing font-body-md antialiased selection:bg-primary-tint-soft selection:text-primary`}
+      className={`min-h-screen ${CANVAS[canvas]} text-text-primary-container font-landing font-body-md antialiased selection:bg-primary-tint-soft selection:text-primary-container`}
     >
       {children}
       <ToastStack />

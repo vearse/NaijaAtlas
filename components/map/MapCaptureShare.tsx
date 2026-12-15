@@ -217,7 +217,7 @@ export default function MapCaptureShare({
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           aria-label="Screenshot and share"
-          className="inline-flex h-9 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 sm:px-3 text-label-md font-semibold text-slate-700 hover:border-[#008751] hover:text-[#006b3f] disabled:opacity-50"
+          className="inline-flex h-9 min-w-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 sm:px-3 text-label-md font-semibold text-slate-700 hover:border-[#007345] hover:text-[#006b3f] disabled:opacity-50"
         >
           <CameraIcon />
           <span className="hidden sm:inline">Share</span>
@@ -339,7 +339,7 @@ export default function MapCaptureShare({
               <button
                 type="button"
                 onClick={share}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-[#008751] px-3 text-sm font-semibold text-[#006b3f]"
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-[#007345] px-3 text-sm font-semibold text-[#006b3f]"
               >
                 Share
               </button>

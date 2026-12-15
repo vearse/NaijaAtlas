@@ -23,10 +23,10 @@ export default function StatTile({
   hint,
   icon,
   badge,
-  badgeClass = "bg-primary-tint-soft text-primary",
+  badgeClass = "bg-primary-tint-soft text-primary-container",
   highlighted = false,
   arrow = false,
-  accentClass = "text-primary",
+  accentClass = "text-primary-container",
   className = "",
 }: Props) {
   return (
@@ -50,7 +50,7 @@ export default function StatTile({
       )}
       <p
         className={`mt-3 font-landing-display text-headline-xl font-bold tabular-nums tracking-tight ${
-          highlighted ? "text-primary" : "text-text-primary"
+          highlighted ? "text-primary-container" : "text-text-primary-container"
         }`}
       >
         {value}

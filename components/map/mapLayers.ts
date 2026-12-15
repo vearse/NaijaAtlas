@@ -41,7 +41,7 @@ const LGA_FILL_COLOR: FillPaint = {
     ["boolean", ["feature-state", "selected"], false],
     "#dc2626",
     ["boolean", ["feature-state", "focused"], false],
-    "#008751",
+    "#007345",
     ["boolean", ["feature-state", "dimmed"], false],
     "#cbd5e1",
     ["boolean", ["feature-state", "hover"], false],
@@ -476,7 +476,7 @@ export function applyStateSelectionPaint(
     map.setPaintProperty("states-fill", "fill-color", [
       "case",
       isSelected,
-      "#008751",
+      "#007345",
       inFeatureView,
       featureFill,
       ["boolean", ["feature-state", "hover"], false],
@@ -1013,7 +1013,7 @@ export function createDirectionsRouteLayers(): LayerSpecification[] {
       source: DIRECTIONS_ROUTE_SOURCE,
       type: "line",
       paint: {
-        "line-color": "#008751",
+        "line-color": "#007345",
         "line-width": 5,
         "line-opacity": 0.85,
         "line-blur": 0.5,
@@ -1031,7 +1031,7 @@ export function createDirectionsRouteLayers(): LayerSpecification[] {
           ["==", ["get", "kind"], "from"],
           "#2563eb",
           ["==", ["get", "kind"], "to"],
-          "#008751",
+          "#007345",
           "#64748b",
         ],
         "circle-stroke-color": "#ffffff",
@@ -1084,7 +1084,7 @@ export function createStateLayers(): LayerSpecification[] {
         "fill-color": [
           "case",
           ["boolean", ["feature-state", "selected"], false],
-          "#008751",
+          "#007345",
           ["boolean", ["feature-state", "hover"], false],
           "#fbbf24",
           ["coalesce", ["get", "regionColor"], "#f1f5f9"],
@@ -1274,7 +1274,7 @@ export function createCountryLabelLayer(): LayerSpecification {
       "text-font": [MAP_FONT_EMPHASIS],
     },
     paint: {
-      "text-color": "#008751",
+      "text-color": "#007345",
       "text-halo-color": "#ffffff",
       "text-halo-width": 2.5,
       "text-opacity": 0.35,

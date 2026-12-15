@@ -19,7 +19,7 @@ export default function HeaderAccountCta({
 
   const base =
     variant === "pill"
-      ? "inline-flex items-center gap-2 bg-primary-container hover:bg-primary text-white font-label-md px-4 py-2 rounded-full border border-emerald-600/30 shadow-sm shadow-emerald-700/20 active:scale-95 transition-colors duration-150 max-sm:px-3 max-sm:text-xs"
+      ? "inline-flex items-center gap-2 bg-primary-container hover:bg-primary-hover text-white font-label-md px-4 py-2 rounded-full border border-primary-container/30 shadow-sm shadow-emerald-700/20 active:scale-95 transition-colors duration-150 max-sm:px-3 max-sm:text-xs"
       : "inline-flex items-center gap-2 bg-primary-container hover:bg-[#006d40] text-white text-label-md px-3.5 py-2 rounded-lg shadow-sm active:scale-95 transition-colors";
 
   if (isPending) {

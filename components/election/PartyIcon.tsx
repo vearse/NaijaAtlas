@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 interface PartyIconProps {
   icon?: string | null;
   abbreviation: string;
-  size?: "sm" | "md";
+  size?: "xs" | "sm" | "md";
   className?: string;
 }
 
-const SIZE = { sm: "h-7 w-7", md: "h-9 w-9" } as const;
+const SIZE = { xs: "h-4 w-4", sm: "h-7 w-7", md: "h-9 w-9" } as const;
 
 export default function PartyIcon({
   icon,
@@ -36,9 +36,11 @@ export default function PartyIcon({
       />
     );
   }
+  const textSize = size === "xs" ? "text-[6px]" : "text-[10px]";
+  const radius = size === "xs" ? "rounded" : "rounded-lg";
   return (
     <span
-      className={`${dim} shrink-0 rounded-lg bg-slate-100 ring-1 ring-slate-200 flex items-center justify-center text-[10px] font-bold text-text-secondary ${className}`}
+      className={`${dim} shrink-0 ${radius} bg-slate-100 ring-1 ring-slate-200 flex items-center justify-center ${textSize} font-bold text-text-secondary ${className}`}
       aria-hidden
     >
       {abbreviation.slice(0, 4)}

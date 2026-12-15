@@ -21,6 +21,7 @@ import SecurityLookup from "@/components/civic/SecurityLookup";
 import AssemblyExplainer from "@/components/civic/AssemblyExplainer";
 import ElectionResults from "@/components/civic/ElectionResults";
 import PresidentialSpeculationCard from "@/components/civic/PresidentialSpeculationCard";
+import LivePresidentialCard from "@/components/civic/LivePresidentialCard";
 import EmptyState from "@/components/hub/EmptyState";
 import type { CivicHubData } from "@/lib/server/loadCivicHubData";
 import type { FindPollingUnitResult } from "@/app/(marketing)/civic/actions";
@@ -117,6 +118,7 @@ export default function CivicHubClient(data: CivicHubData) {
           { href: "#find", label: "Find my polling unit", tone: "primary" },
           { href: "#candidates", label: "Candidates", tone: "neutral" },
           { href: "#speculate", label: "Speculation", tone: "neutral" },
+          { href: "/civic/live", label: "Live result", tone: "neutral" },
           { href: "#results", label: "Election results", tone: "neutral" },
           { href: "#representatives", label: "Who represents me", tone: "neutral" },
           { href: "#maps", label: "Maps", tone: "neutral" },
@@ -262,7 +264,10 @@ export default function CivicHubClient(data: CivicHubData) {
           title="Presidential speculation"
           lede="A what-if workspace for the presidential map. Five 2027 tickets by default (NDC uses 2023 LP shares, ADC uses PDP shares), set turnout and vote share state by state, and share the result. It is a projection tool, not a forecast."
         >
-          <PresidentialSpeculationCard />
+          <div className="grid items-stretch gap-4 lg:grid-cols-2">
+            <PresidentialSpeculationCard />
+            <LivePresidentialCard />
+          </div>
         </HubSection>
 
         <HubSection

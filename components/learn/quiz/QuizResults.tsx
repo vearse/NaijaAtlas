@@ -96,7 +96,7 @@ export default function QuizResults({
               cy="60"
               r={r}
               fill="none"
-              stroke={pct >= 75 ? "#008751" : pct >= 50 ? "#f59e0b" : "#e11d48"}
+              stroke={pct >= 75 ? "#007345" : pct >= 50 ? "#f59e0b" : "#e11d48"}
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={c}

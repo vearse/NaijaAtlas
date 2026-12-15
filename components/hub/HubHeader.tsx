@@ -47,7 +47,7 @@ export default function HubHeader({
         <div className="max-w-7xl mx-auto h-16 px-4 md:px-8 flex justify-between items-center gap-4">
           <NaijaAtlasMark
             tagline={tagline}
-            wordmarkClassName="font-landing-display text-headline-md font-bold text-primary tracking-tight leading-none"
+            wordmarkClassName="font-landing-display text-headline-md font-bold text-primary-container tracking-tight leading-none"
           />
 
           <nav
@@ -62,8 +62,8 @@ export default function HubHeader({
                   href={item.href}
                   className={`text-label-md transition-colors py-4 ${
                     isActive
-                      ? "border-b-2 border-primary text-primary font-semibold"
-                      : "text-text-secondary hover:text-text-primary"
+                      ? "border-b-2 border-primary text-primary-container font-semibold"
+                      : "text-text-secondary hover:text-text-primary-container"
                   }`}
                 >
                   {item.label}
@@ -78,7 +78,7 @@ export default function HubHeader({
                 type="button"
                 aria-label="Search"
                 onClick={onSearchOpen}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary hover:bg-slate-100 border border-transparent hover:border-border-subtle transition-colors duration-150 active:scale-95"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-primary-tint-soft border border-transparent hover:border-border-subtle transition-colors duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
               >
                 <IconSearch className="w-[20px] h-[20px]" />
               </button>
@@ -86,7 +86,7 @@ export default function HubHeader({
             {primaryCta && (
               <Link
                 href={primaryCta.href}
-                className="hidden lg:inline-flex items-center gap-2 border border-border-subtle bg-white text-text-secondary hover:text-primary text-label-md px-3.5 py-2 rounded-lg shadow-sm active:scale-95 transition-colors"
+                className="hidden lg:inline-flex items-center gap-2 border border-border-subtle bg-white text-text-secondary hover:text-primary-container text-label-md px-3.5 py-2 rounded-lg shadow-sm active:scale-95 transition-colors"
               >
                 {primaryCta.icon === "vote" ? (
                   <IconVote className="w-4 h-4" />
@@ -100,7 +100,7 @@ export default function HubHeader({
             <button
               type="button"
               aria-label="Menu"
-              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary hover:bg-slate-100"
+              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-primary-tint-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
               onClick={() => setMenuOpen(true)}
             >
               <IconMenu />
@@ -124,7 +124,7 @@ export default function HubHeader({
               <button
                 type="button"
                 aria-label="Close"
-                className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:bg-slate-100"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:bg-primary-tint-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
                 onClick={() => setMenuOpen(false)}
               >
                 <IconClose />
@@ -136,8 +136,8 @@ export default function HubHeader({
                 href={item.href}
                 className={`py-3 text-headline-sm border-b border-slate-100 ${
                   item.id === active
-                    ? "text-primary font-semibold"
-                    : "text-text-primary"
+                    ? "text-primary-container font-semibold"
+                    : "text-text-primary-container"
                 }`}
                 onClick={() => setMenuOpen(false)}
               >
@@ -150,7 +150,7 @@ export default function HubHeader({
             />
             <Link
               href={active ? SECTION_MAP_HREF[active] : "/explore"}
-              className="mt-2 text-center bg-primary-container text-white py-3 rounded-lg text-label-md"
+              className="mt-2 text-center bg-primary-container hover:bg-primary-hover active:bg-primary-pressed text-white py-3 rounded-lg text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
               onClick={() => setMenuOpen(false)}
             >
               Open the map

@@ -17,7 +17,7 @@ export default function LandingFooter() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex flex-col items-center md:items-start gap-2">
             <NaijaAtlasMark
-              wordmarkClassName="font-landing-display text-headline-md font-extrabold text-text-primary"
+              wordmarkClassName="font-landing-display text-headline-md font-extrabold text-text-primary-container"
             />
             <p className="text-body-sm text-text-muted text-center md:text-left">
               © {new Date().getFullYear()} NaijaAtlas. Open Civic Intelligence &
@@ -30,10 +30,10 @@ export default function LandingFooter() {
               <Link
                 key={l.label}
                 href={l.href}
-                className={`text-label-md transition-colors duration-200 ${
+                className={`text-label-md transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm ${
                   i === 0
-                    ? "text-primary font-semibold hover:text-primary-container"
-                    : "text-text-secondary hover:text-primary"
+                    ? "text-primary-container font-semibold hover:text-primary-hover"
+                    : "text-text-secondary hover:text-primary-container"
                 }`}
               >
                 {l.label}

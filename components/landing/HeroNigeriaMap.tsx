@@ -35,11 +35,11 @@ export default function HeroNigeriaMap({
       <div className="-mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         {selected ? (
           <p className="min-w-0 flex-1 line-clamp-2 text-body-sm text-text-secondary">
-            <span className="font-semibold text-text-primary">{selected.name}: </span>
+            <span className="font-semibold text-text-primary-container">{selected.name}: </span>
             {describe(selected)}{" "}
             <Link
               href={`/places/${selected.slug}`}
-              className="font-semibold text-primary hover:underline"
+              className="font-semibold text-primary-container hover:underline"
             >
               Profile
             </Link>
@@ -60,7 +60,7 @@ export default function HeroNigeriaMap({
       {/* <div className="mt-3 flex flex-wrap gap-2">
         <Link
           href="/places"
-          className="inline-flex h-10 items-center rounded-xl border border-primary-container px-4 text-label-md font-semibold text-primary hover:bg-emerald-50"
+          className="inline-flex h-10 items-center rounded-xl border border-primary-container px-4 text-label-md font-semibold text-primary-container hover:bg-primary-tint-soft"
         >
           Browse every state
         </Link>

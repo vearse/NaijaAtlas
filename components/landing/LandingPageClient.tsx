@@ -81,10 +81,10 @@ export default function LandingPageClient(
         {props.highlights.length > 0 && (
           <section id="nigeria-highlights" className="mt-28 scroll-mt-24">
             <div className="mb-8">
-              <span className="text-label-caps uppercase text-primary block mb-2">
+              <span className="text-label-caps uppercase text-primary-container block mb-2">
                 Nigeria highlights
               </span>
-              <h2 className="font-landing-display text-headline-xl text-text-primary font-extrabold">
+              <h2 className="font-landing-display text-headline-xl text-text-primary-container font-extrabold">
                 Stories behind the map
               </h2>
               <p className="mt-2 max-w-2xl text-body-md text-text-secondary">

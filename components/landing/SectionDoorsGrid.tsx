@@ -17,10 +17,10 @@ export default function SectionDoorsGrid({
     <section className="mt-24" id="doors-section">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
         <div>
-          <span className="text-label-caps text-primary uppercase block mb-1">
+          <span className="text-label-caps text-primary-container uppercase block mb-1">
             Comprehensive exploration
           </span>
-          <h2 className="font-landing-display text-headline-xl text-text-primary font-extrabold">
+          <h2 className="font-landing-display text-headline-xl text-text-primary-container font-extrabold">
             Where do you want to start?
           </h2>
           <p className="text-body-md text-text-secondary mt-1">
@@ -29,7 +29,7 @@ export default function SectionDoorsGrid({
         </div>
         <Link
           href="#geopolitical-directory"
-          className="mt-4 md:mt-0 flex items-center gap-2 text-label-md text-primary font-semibold hover:underline"
+          className="mt-4 md:mt-0 flex items-center gap-2 text-label-md text-primary-container font-semibold hover:underline"
         >
           <span>Jump to the state directory</span>
           <IconArrow />
@@ -48,7 +48,7 @@ export default function SectionDoorsGrid({
             <span className="text-label-md text-emerald-800">{puLabel}</span>
           </div>
           <div className="my-8 z-10 max-w-xl">
-            <h3 className="font-landing-display text-headline-lg text-text-primary mb-2 font-bold">
+            <h3 className="font-landing-display text-headline-lg text-text-primary-container mb-2 font-bold">
               Find where you vote.
             </h3>
             <p className="text-body-md text-text-secondary">
@@ -70,14 +70,14 @@ export default function SectionDoorsGrid({
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/civic"
-                className="inline-flex items-center gap-2 text-label-md text-primary font-bold group-hover:translate-x-1 transition-transform"
+                className="inline-flex items-center gap-2 text-label-md text-primary-container font-bold group-hover:translate-x-1 transition-transform"
               >
                 <span>Civic hub</span>
                 <IconArrow />
               </Link>
               <Link
                 href="/civic/map/elections"
-                className="text-label-md text-text-secondary font-semibold hover:text-primary"
+                className="text-label-md text-text-secondary font-semibold hover:text-primary-container"
               >
                 Election map
               </Link>
@@ -135,7 +135,7 @@ export default function SectionDoorsGrid({
           stat="~914K KM²"
           href="/land"
           cta="Land hub"
-          accent="text-primary"
+          accent="text-primary-container"
         />
 
         <div
@@ -143,12 +143,12 @@ export default function SectionDoorsGrid({
           className="md:col-span-6 rounded-2xl p-7 bg-surface-card border border-border-subtle flex flex-col justify-between group shadow-sm scroll-mt-24"
         >
           <div className="flex items-center justify-between">
-            <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-label-caps uppercase">
+            <span className="px-3 py-1 rounded-full bg-primary-tint-soft text-primary-container border border-primary-container/15 text-label-caps uppercase">
               Linguistic &amp; Cultural
             </span>
           </div>
           <div className="my-4">
-            <h3 className="font-landing-display text-headline-md text-text-primary mb-2 font-bold">
+            <h3 className="font-landing-display text-headline-md text-text-primary-container mb-2 font-bold">
               Meet the people.
             </h3>
             <p className="text-body-md text-text-secondary">
@@ -174,13 +174,13 @@ export default function SectionDoorsGrid({
           id="learn"
           className="md:col-span-6 scroll-mt-24"
           badge="Civic Literacy"
-          badgeClass="bg-emerald-50 text-emerald-800 border border-emerald-200"
+          badgeClass="bg-primary-tint-soft text-primary-container border border-primary-container/15"
           title="Test yourself."
           body="Geography challenges and civic literacy on the learn lens."
           stat="INTERACTIVE QUIZ"
           href="/learn"
           cta="Learn hub"
-          accent="text-primary"
+          accent="text-primary-container"
         />
       </div>
     </section>
@@ -225,7 +225,7 @@ function DoorCard({
         </span>
       </div>
       <div className="my-6">
-        <h3 className="font-landing-display text-headline-md text-text-primary mb-2 font-bold">
+        <h3 className="font-landing-display text-headline-md text-text-primary-container mb-2 font-bold">
           {title}
         </h3>
         <p className="text-body-sm text-text-secondary">{body}</p>

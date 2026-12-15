@@ -17,7 +17,7 @@ export type ShapeState =
 type Box = { x: number; y: number; w: number; h: number };
 
 const FILL: Record<ShapeState, string> = {
-  idle: "#008751",
+  idle: "#007345",
   glow: "#f59e0b",
   spotlight: "#f59e0b",
   correct: "#16a34a",

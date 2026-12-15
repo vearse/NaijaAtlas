@@ -129,7 +129,7 @@ const DRAW: Record<CityCategory, DrawFn> = {
 const FILL: Record<CityCategory, string> = {
   "federal-capital": "#7c3aed",
   "mega-city": "#dc2626",
-  "state-capital": "#008751",
+  "state-capital": "#007345",
   commercial: "#ea580c",
   historic: "#92400e",
   "port-city": "#1d4ed8",

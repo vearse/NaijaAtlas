@@ -77,7 +77,7 @@ export default function LiveNowStrip({
           <span className="text-label-md text-text-muted">INEC schedule</span>
         </div>
         <div className="my-4">
-          <h2 className="text-headline-sm text-text-primary mb-3 font-bold">
+          <h2 className="text-headline-sm text-text-primary-container mb-3 font-bold">
             2027 General Election
           </h2>
           <div className="grid grid-cols-4 gap-2 text-center">
@@ -93,7 +93,7 @@ export default function LiveNowStrip({
               >
                 <span
                   className={`text-metric-mono block leading-none tabular-nums font-bold ${
-                    accent ? "text-primary" : "text-text-primary"
+                    accent ? "text-primary-container" : "text-text-primary-container"
                   }`}
                 >
                   {v}
@@ -107,7 +107,7 @@ export default function LiveNowStrip({
         </div>
         <Link
           href="/civic"
-          className="inline-flex items-center justify-between w-full pt-2 text-label-md text-primary hover:text-primary-container font-semibold transition-colors"
+          className="inline-flex items-center justify-between w-full pt-2 text-label-md text-primary-container hover:text-primary-hover font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm"
         >
           <span>View candidates &amp; election calendar</span>
           <IconArrow />
@@ -141,7 +141,7 @@ export default function LiveNowStrip({
             )}
           </div>
           <div>
-            <h2 className="text-headline-sm text-text-primary leading-tight font-bold">
+            <h2 className="text-headline-sm text-text-primary-container leading-tight font-bold">
               {festivalFeature?.name ?? "Nigerian festivals"}
             </h2>
             <p className="text-body-sm text-text-secondary mt-1">
@@ -154,7 +154,7 @@ export default function LiveNowStrip({
         </div>
         <Link
           href={festivalFeature?.href ?? "/travel#festivals"}
-          className="inline-flex items-center justify-between w-full pt-2 text-label-md text-primary hover:text-primary-container font-semibold transition-colors"
+          className="inline-flex items-center justify-between w-full pt-2 text-label-md text-primary-container hover:text-primary-hover font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm"
         >
           <span>Discover festival guide</span>
           <IconArrow />
@@ -169,7 +169,7 @@ export default function LiveNowStrip({
           <span
             className={`text-label-caps truncate ${
               outcome === "correct"
-                ? "text-primary font-bold"
+                ? "text-primary-container font-bold"
                 : outcome === "wrong"
                   ? "text-rose-600 font-bold"
                   : "text-text-muted"
@@ -184,7 +184,7 @@ export default function LiveNowStrip({
             <p className="text-label-md text-text-muted">
               Question {dailyTeaser.questionIndex} of {dailyTeaser.totalQuestions} · same set on Learn today
             </p>
-            <h2 className="text-headline-sm text-text-primary mt-1 mb-3 font-bold leading-snug">
+            <h2 className="text-headline-sm text-text-primary-container mt-1 mb-3 font-bold leading-snug">
               {dailyTeaser.prompt}
             </h2>
             <div className="grid grid-cols-2 gap-2">
@@ -195,9 +195,9 @@ export default function LiveNowStrip({
                   "px-3 py-2 rounded-lg text-label-md border text-left transition-colors ";
                 if (outcome === "idle") {
                   btnClass +=
-                    "bg-slate-50 text-slate-800 border-border-subtle hover:bg-emerald-50 hover:border-emerald-300";
+                    "bg-slate-50 text-slate-800 border-border-subtle hover:bg-primary-tint-soft hover:border-primary-container/30";
                 } else if (isAnswer) {
-                  btnClass += "bg-emerald-500 text-white border-emerald-600 font-semibold";
+                  btnClass += "bg-primary-container text-white border-primary-hover font-semibold";
                 } else if (isPicked) {
                   btnClass += "bg-rose-500 text-white border-rose-600";
                 } else {
@@ -273,7 +273,7 @@ export default function LiveNowStrip({
         ) : (
           <div className="my-3">
             <p className="text-body-sm text-text-secondary">Today&apos;s teaser is loading…</p>
-            <Link href="/learn/play?mode=daily&autostart=1" className="mt-3 inline-flex text-sm font-semibold text-primary">
+            <Link href="/learn/play?mode=daily&autostart=1" className="mt-3 inline-flex text-sm font-semibold text-primary-container">
               Open daily challenge →
             </Link>
           </div>

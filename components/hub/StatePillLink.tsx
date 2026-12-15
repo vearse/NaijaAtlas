@@ -21,7 +21,7 @@ export function StatePillLink({
   name,
   slug,
   className = "flex flex-wrap gap-1.5",
-  linkClassName = "rounded-full border border-border-subtle bg-surface-card px-2.5 py-1 text-[11px] font-semibold text-text-secondary hover:border-primary-container hover:text-primary",
+  linkClassName = "rounded-full border border-border-subtle bg-surface-card px-2.5 py-1 text-[11px] font-semibold text-text-secondary hover:border-primary-container hover:text-primary-container",
   arrow = false,
 }: PillProps) {
   return (
@@ -34,7 +34,7 @@ export function StatePillLink({
       ) : (
         <span
           className={linkClassName.replace(
-            "hover:border-primary-container hover:text-primary",
+            "hover:border-primary-container hover:text-primary-container",
             "text-text-muted"
           )}
         >

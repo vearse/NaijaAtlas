@@ -5,7 +5,12 @@
 @tailwind utilities;
 
 :root {
-  --ng-green: #008751;
+  /* NDS Naija Green (brand) */
+  --ng-green: #007345;
+  --ng-green-hover: #005C37;
+  --ng-green-pressed: #00452A;
+  --ng-green-tint: #E6F5EE;
+  --focus-ring: #007345;
 }
 
 html,
@@ -107,4 +112,10 @@ body {
 
 #nl-badge-frame {
   display: none !important;
+}
+
+/* NDS-inspired baseline: visible keyboard focus for interactive controls */
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }

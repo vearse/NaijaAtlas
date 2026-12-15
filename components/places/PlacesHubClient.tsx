@@ -37,7 +37,7 @@ import {
 /* --- shared design tokens --------------------------------------------------- */
 
 const TONE_RING: Record<string, string> = {
-  primary: "border-l-[#008751]",
+  primary: "border-l-[#007345]",
   amber: "border-l-amber-500",
   sky: "border-l-sky-500",
   lime: "border-l-lime-500",

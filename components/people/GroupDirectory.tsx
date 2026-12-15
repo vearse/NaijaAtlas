@@ -329,7 +329,7 @@ export default function GroupDirectory({ data }: { data: PeopleHubData }) {
           {/* Cultural groups and institutions are already listed in full above. */}
           <StateOverviewPanel
             overview={overview}
-            accent="#008751"
+            accent="#007345"
             omit={["culturalGroups", "institutions"]}
           />
         </div>

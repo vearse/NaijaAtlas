@@ -54,7 +54,7 @@ export default function NigeriaThumb({
   source,
   className = "",
   highlight = [],
-  accent = "#008751",
+  accent = "#007345",
   markers = [],
   fillByKey,
   title,

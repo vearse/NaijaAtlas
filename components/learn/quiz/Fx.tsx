@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
 
-const CONFETTI_COLORS = ["#008751", "#16a34a", "#f59e0b", "#0d9488", "#ffffff", "#e11d48", "#7c3aed"];
+const CONFETTI_COLORS = ["#007345", "#16a34a", "#f59e0b", "#0d9488", "#ffffff", "#e11d48", "#7c3aed"];
 
 /** Radial confetti burst. Re-fires whenever `fireKey` changes. */
 export function ConfettiBurst({ fireKey, count = 28, big = false }: { fireKey: string | number | null; count?: number; big?: boolean }) {
@@ -123,7 +123,7 @@ export function TimerRing({ remaining, total }: { remaining: number; total: numb
           cy="20"
           r={r}
           fill="none"
-          stroke={danger ? "#e11d48" : pct < 0.5 ? "#f59e0b" : "#008751"}
+          stroke={danger ? "#e11d48" : pct < 0.5 ? "#f59e0b" : "#007345"}
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray={c}

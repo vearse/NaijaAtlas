@@ -519,7 +519,7 @@ function NigeriaWatermark() {
   return (
     <svg viewBox={NIGERIA_VIEW_BOX} className="h-full w-full" aria-hidden>
       {NIGERIA_STATE_PATHS.map((p) => (
-        <path key={p.key} d={p.d} fill="#008751" />
+        <path key={p.key} d={p.d} fill="#007345" />
       ))}
     </svg>
   );

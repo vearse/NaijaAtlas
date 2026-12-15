@@ -25,7 +25,7 @@ export default function OpenCivicSources() {
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-card border border-border-subtle shadow-sm"
           >
             <span className={`w-2 h-2 rounded-full ${s.dot}`} aria-hidden />
-            <span className="text-label-md font-bold text-text-primary">
+            <span className="text-label-md font-bold text-text-primary-container">
               {s.code}
             </span>
             <span className="text-[11px] font-label-caps text-text-muted">

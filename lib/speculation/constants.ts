@@ -29,7 +29,7 @@ export const OTHERS_PARTY = "others";
 export const OTHERS_LABEL = "Others";
 export const OTHERS_COLOR = "#94A3B8";
 export const UNSET_FILL = "#F1F5F9";
-export const SELECTED_OUTLINE = "#008751";
+export const SELECTED_OUTLINE = "#007345";
 export const TOTAL_STATES = 37;
 /** @deprecated Use MAX_SPECULATION_PARTIES */
 export const REQUIRED_PARTIES = 6;

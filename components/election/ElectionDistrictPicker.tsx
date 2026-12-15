@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { PoliticsBundle } from "@/types/politics";
 import { useMapStore } from "@/lib/store/mapStore";
 import { colorForDistrict } from "@/lib/politics/senatorialColors";
@@ -120,6 +121,26 @@ export default function ElectionDistrictPicker({
           </span>
         </button>
       )}
+
+      <Link
+        href="/civic/live"
+        className="flex w-full items-center gap-3 rounded-xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-white px-3 py-3 text-left shadow-sm transition hover:border-emerald-300/60 hover:shadow"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-lg text-white shadow-sm">
+          ●
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold text-text-primary">
+            Live presidential result
+          </span>
+          <span className="block text-xs text-text-muted">
+            State and LGA totals as they come in
+          </span>
+        </span>
+        <span className="shrink-0 text-slate-400" aria-hidden>
+          →
+        </span>
+      </Link>
 
       {selectedStateIds.size === 0 && <NationalAssemblyIntro />}
 

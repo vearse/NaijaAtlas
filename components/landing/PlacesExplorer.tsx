@@ -126,18 +126,18 @@ export default function PlacesExplorer({
             {selected && (
               <div
                 ref={previewRef}
-                className="absolute bottom-0 left-0 right-0 p-4 md:p-5 bg-surface-card/95 backdrop-blur-xl border-t border-emerald-300 shadow-2xl text-text-primary"
+                className="absolute bottom-0 left-0 right-0 p-4 md:p-5 bg-surface-card/95 backdrop-blur-xl border-t border-border-default shadow-2xl text-text-primary-container"
               >
                 <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-2.5 mb-2.5">
                   <div className="min-w-0">
-                    <span className="text-label-caps text-primary uppercase">
+                    <span className="text-label-caps text-primary-container uppercase">
                       Selected state
                     </span>
-                    <h4 className="font-landing-display text-headline-md text-text-primary truncate font-bold leading-tight">
+                    <h4 className="font-landing-display text-headline-md text-text-primary-container truncate font-bold leading-tight">
                       {selected.name} State
                     </h4>
                   </div>
-                  <span className="shrink-0 px-2.5 py-1 rounded bg-emerald-50 text-primary text-label-caps border border-emerald-200">
+                  <span className="shrink-0 px-2.5 py-1 rounded bg-primary-tint-soft text-primary-container text-label-caps border border-primary-container/15">
                     {regionShortCode(selected.regionId)} ZONE
                   </span>
                 </div>
@@ -147,7 +147,7 @@ export default function PlacesExplorer({
                     <span className="text-slate-400 text-[11px] block font-semibold">
                       CAPITAL
                     </span>
-                    <span className="text-text-primary font-bold block truncate">
+                    <span className="text-text-primary-container font-bold block truncate">
                       {selected.capital ?? "—"}
                     </span>
                   </div>
@@ -155,7 +155,7 @@ export default function PlacesExplorer({
                     <span className="text-slate-400 text-[11px] block font-semibold">
                       POPULATION
                     </span>
-                    <span className="text-text-primary font-bold block tabular-nums">
+                    <span className="text-text-primary-container font-bold block tabular-nums">
                       {formatPopulation(selected.population) ?? "—"}
                     </span>
                   </div>
@@ -163,7 +163,7 @@ export default function PlacesExplorer({
                     <span className="text-slate-400 text-[11px] block font-semibold">
                       LGAs
                     </span>
-                    <span className="text-text-primary font-bold block tabular-nums">
+                    <span className="text-text-primary-container font-bold block tabular-nums">
                       {selected.lgaCount}
                     </span>
                   </div>
@@ -171,7 +171,7 @@ export default function PlacesExplorer({
                     <span className="text-slate-400 text-[11px] block font-semibold">
                       LAND AREA
                     </span>
-                    <span className="text-text-primary font-bold block tabular-nums">
+                    <span className="text-text-primary-container font-bold block tabular-nums">
                       {selected.landAreaKm2
                         ? `${formatNumber(selected.landAreaKm2)} km²`
                         : "—"}
@@ -194,7 +194,7 @@ export default function PlacesExplorer({
                     </Link>
                     <Link
                       href={`/places/${selected.slug}`}
-                      className="text-label-md text-primary font-bold hover:underline flex items-center gap-1"
+                      className="text-label-md text-primary-container font-bold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus rounded-sm flex items-center gap-1"
                     >
                       <span>Open {selected.name} profile</span>
                       <IconArrow className="w-4 h-4" />

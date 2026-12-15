@@ -11,7 +11,7 @@ import type { HubDistributor } from "@/lib/server/loadPowerData";
 type SectorTab = "minerals" | "ports" | "disco";
 
 const TABS: { id: SectorTab; label: string; accent: string }[] = [
-  { id: "minerals", label: "Minerals", accent: "#008751" },
+  { id: "minerals", label: "Minerals", accent: "#007345" },
   { id: "ports", label: "Ports", accent: "#0d9488" },
   { id: "disco", label: "DisCos", accent: "#b45309" },
 ];
@@ -79,7 +79,7 @@ export default function EconomySectorBrowse({
   }, [tab, mineralOffset, mineralSeed]);
 
   const mapState = useMemo<MapState>(() => {
-    const accent = TABS.find((t) => t.id === tab)?.accent ?? "#008751";
+    const accent = TABS.find((t) => t.id === tab)?.accent ?? "#007345";
     const point = (lon: number | null, lat: number | null) =>
       lon != null && lat != null ? [{ lon, lat }] : [];
     if (tab === "minerals") {

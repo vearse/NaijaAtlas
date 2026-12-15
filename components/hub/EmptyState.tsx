@@ -23,7 +23,7 @@ export default function EmptyState({
       <span className="inline-flex items-center rounded-full border border-border-subtle bg-surface-card px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-text-muted">
         {badge}
       </span>
-      <h3 className="mt-3 text-headline-sm font-semibold text-text-primary">
+      <h3 className="mt-3 text-headline-sm font-semibold text-text-primary-container">
         {title}
       </h3>
       {children && (

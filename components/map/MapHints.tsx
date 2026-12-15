@@ -234,10 +234,10 @@ export default function MapHints({ variant = "bar" }: Props) {
         <button
           type="button"
           onClick={show}
-          className={`${pillClass} hover:border-[#008751] transition-colors`}
+          className={`${pillClass} hover:border-[#007345] transition-colors`}
           aria-label="Show map hints"
         >
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#008751]" aria-hidden />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#007345]" aria-hidden />
           <span className="truncate">Show map tips</span>
         </button>
       );
@@ -247,7 +247,7 @@ export default function MapHints({ variant = "bar" }: Props) {
       <div key={hint} className={`${pillClass} ${motionClass}`}>
         <span
           className={`h-2 w-2 shrink-0 rounded-full ${
-            isTransient ? "bg-emerald-500" : "bg-[#008751] animate-pulse"
+            isTransient ? "bg-emerald-500" : "bg-[#007345] animate-pulse"
           }`}
           aria-hidden
         />

@@ -43,8 +43,8 @@ export default function SectionMapHeader({
                 href={item.href}
                 className={`whitespace-nowrap py-1 border-b-2 ${
                   active
-                    ? "border-[#008751] text-[#006b3f] font-bold"
-                    : "border-transparent hover:text-[#008751]"
+                    ? "border-[#007345] text-[#006b3f] font-bold"
+                    : "border-transparent hover:text-[#007345]"
                 }`}
               >
                 {item.label}
@@ -70,7 +70,7 @@ export default function SectionMapHeader({
           <div className="flex items-center gap-2 min-w-0">
             <Link
               href={preset.backHref}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-label-md text-slate-700 hover:border-[#008751] hover:text-[#008751]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-label-md text-slate-700 hover:border-[#007345] hover:text-[#007345]"
             >
               <span aria-hidden>←</span>
               {preset.backLabel}
@@ -81,7 +81,7 @@ export default function SectionMapHeader({
           </div>
           {statusSlot ?? (
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-body-sm text-emerald-900 max-w-full min-w-0">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#008751]" aria-hidden />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#007345]" aria-hidden />
               <span className="truncate">{preset.status}</span>
             </span>
           )}

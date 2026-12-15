@@ -44,7 +44,7 @@ export default function PartnerLogosRow({
           href={PARTNER_JOIN_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-14 min-w-[120px] items-center justify-center rounded-xl border-2 border-dashed border-primary/35 bg-primary-tint-light px-5 text-label-md font-bold text-primary hover:border-primary hover:bg-primary-tint-soft transition-colors"
+          className="flex h-14 min-w-[120px] items-center justify-center rounded-xl border-2 border-dashed border-primary/35 bg-primary-tint-light px-5 text-label-md font-bold text-primary-container hover:border-primary hover:bg-primary-tint-soft transition-colors"
         >
           Join us
         </a>

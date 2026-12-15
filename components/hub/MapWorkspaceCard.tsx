@@ -43,7 +43,7 @@ export default function MapWorkspaceCard({
       </div>
       <div className="flex flex-1 flex-col gap-3 border-t border-slate-100 p-6">
         <div>
-          <h3 className="font-landing-display text-headline-sm text-text-primary">
+          <h3 className="font-landing-display text-headline-sm text-text-primary-container">
             {meta.title}
           </h3>
           <p className="mt-2 text-body-sm text-text-secondary">{meta.blurb}</p>
@@ -53,8 +53,8 @@ export default function MapWorkspaceCard({
             href={href}
             className={`inline-flex h-11 items-center rounded-xl px-5 text-label-md ${
               meta.variant === "primary"
-                ? "bg-primary-container text-white hover:bg-[#006d40]"
-                : "border border-primary-container text-primary hover:bg-emerald-50"
+                ? "bg-primary-container text-white hover:bg-primary-hover active:bg-primary-pressed"
+                : "border border-primary-container text-primary-container hover:bg-primary-tint-soft"
             }`}
           >
             {meta.cta}

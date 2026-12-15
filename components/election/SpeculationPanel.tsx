@@ -259,7 +259,7 @@ function RegionEditor({
             step={0.1}
             value={clamp(numericTurnout || 1, 1, 100)}
             onChange={(event) => setTurnout(Number(event.target.value))}
-            className="w-full accent-[#008751]"
+            className="w-full accent-[#007345]"
           />
         </section>
         <section className="space-y-2">
@@ -529,7 +529,7 @@ function StateEditor({
             value={clamp(numericTurnout || 1, 1, 100)}
             disabled={registeredVoters == null}
             onChange={(event) => setTurnout(Number(event.target.value))}
-            className="w-full accent-[#008751]"
+            className="w-full accent-[#007345]"
           />
           <p className="text-[11px] text-text-muted">
             Default is this state&apos;s average turnout in the two most recent
@@ -851,7 +851,7 @@ function NationalResult({
             type="checkbox"
             checked={use2023}
             onChange={(event) => onToggleUse2023(event.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#008751]"
+            className="mt-0.5 h-4 w-4 accent-[#007345]"
           />
           <span>
             Use 2023 shares and default turnout for unset states
@@ -1448,7 +1448,7 @@ export default function SpeculationPanel({
             type="checkbox"
             checked={use2023}
             onChange={(event) => setUse2023ForUnset(event.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-[#008751]"
+            className="mt-0.5 h-4 w-4 accent-[#007345]"
           />
           <span>
             Use 2023 shares and default turnout for unset states

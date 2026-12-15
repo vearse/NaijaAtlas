@@ -69,7 +69,7 @@ export default function NigeriaStateMap({
                 role="button"
                 aria-label={state ? `Select ${state.name}` : p.key}
                 aria-pressed={isSelected}
-                fill={isActive ? "#043828" : "#008751"}
+                fill={isActive ? "#043828" : "#007345"}
                 fillOpacity={isDim ? 0.35 : isActive ? 0.95 : 0.82}
                 className="cursor-pointer transition-[fill-opacity] duration-150 outline-none focus-visible:fill-[#043828]"
                 onMouseEnter={() => setHover(p.key)}

@@ -30,7 +30,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
               <Link
                 key={s.id}
                 href={s.href}
-                className="text-label-md text-text-secondary hover:text-primary transition-colors duration-150"
+                className="text-label-md text-text-secondary hover:text-primary-container transition-colors duration-150"
               >
                 {s.label}
               </Link>
@@ -42,7 +42,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
               type="button"
               aria-label="Search"
               onClick={onSearchOpen}
-              className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary hover:bg-slate-100 border border-transparent hover:border-border-subtle transition-colors duration-150 active:scale-95"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-primary-tint-soft border border-transparent hover:border-border-subtle transition-colors duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
             >
               <IconSearch className="w-[20px] h-[20px]" />
             </button>
@@ -50,7 +50,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
             <button
               type="button"
               aria-label="Menu"
-              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary hover:bg-slate-100"
+              className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-text-secondary hover:text-primary-container hover:bg-primary-tint-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
               onClick={() => setMenuOpen(true)}
             >
               <IconMenu />
@@ -85,7 +85,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
                   type="button"
                   aria-label="Close menu"
                   onClick={() => setMenuOpen(false)}
-                  className="w-10 h-10 rounded-full flex items-center justify-center text-text-secondary hover:bg-slate-100"
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-text-secondary hover:bg-primary-tint-soft"
                 >
                   <IconClose />
                 </button>
@@ -94,7 +94,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
                 <Link
                   key={s.id}
                   href={s.href}
-                  className="text-headline-sm text-text-primary py-2 border-b border-border-subtle"
+                  className="text-headline-sm text-text-primary-container py-2 border-b border-border-subtle"
                   onClick={() => setMenuOpen(false)}
                 >
                   {s.label}
@@ -106,7 +106,7 @@ export default function LandingHeader({ onSearchOpen }: Props) {
               />
               <Link
                 href="/explore"
-                className="mt-2 text-center bg-primary-container text-white py-3 rounded-lg text-label-md"
+                className="mt-2 text-center bg-primary-container hover:bg-primary-hover active:bg-primary-pressed text-white py-3 rounded-lg text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2"
                 onClick={() => setMenuOpen(false)}
               >
                 Open the map

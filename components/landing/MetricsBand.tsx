@@ -43,11 +43,11 @@ export default function MetricsBand({
             }`}
           >
             <span
-              className="font-landing-display text-headline-xl lg:text-[48px] text-primary tracking-tight leading-none mb-2 tabular-nums"
+              className="font-landing-display text-headline-xl lg:text-[48px] text-primary-container tracking-tight leading-none mb-2 tabular-nums"
             >
               {item.value}
             </span>
-            <span className="text-body-md text-text-primary font-semibold">
+            <span className="text-body-md text-text-primary-container font-semibold">
               {item.title}
             </span>
             <span className="text-body-sm text-text-secondary">

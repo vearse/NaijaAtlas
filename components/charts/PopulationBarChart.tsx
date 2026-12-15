@@ -54,7 +54,7 @@ export default function PopulationBarChart({
       .attr("height", y.bandwidth())
       .attr("rx", 3)
       .attr("fill", (d) =>
-        d.id === highlightId ? "#008751" : "#94a3b8"
+        d.id === highlightId ? "#007345" : "#94a3b8"
       )
       .transition()
       .duration(500)
@@ -85,7 +85,7 @@ export default function PopulationBarChart({
       .attr("dominant-baseline", "middle")
       .attr("font-size", 9)
       .attr("font-weight", 600)
-      .attr("fill", (d) => (d.id === highlightId ? "#008751" : "#64748b"))
+      .attr("fill", (d) => (d.id === highlightId ? "#007345" : "#64748b"))
       .attr("opacity", 0)
       .text((d) => d.lgaCount)
       .transition()

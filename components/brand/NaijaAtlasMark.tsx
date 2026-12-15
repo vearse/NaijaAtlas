@@ -14,7 +14,7 @@ export default function NaijaAtlasMark({
   href = "/",
   size = "md",
   showWordmark = true,
-  wordmarkClassName = "font-landing-display text-headline-sm font-extrabold text-primary tracking-tight",
+  wordmarkClassName = "font-landing-display text-headline-sm font-extrabold text-primary-container tracking-tight",
   tagline,
   className = "",
 }: Props) {

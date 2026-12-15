@@ -20,7 +20,7 @@ export default function PollingFinderCta() {
     >
       <div className="flex items-start gap-4">
         <div
-          className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-primary shrink-0 mt-1"
+          className="w-12 h-12 rounded-xl bg-primary-tint-soft border border-primary-container/15 flex items-center justify-center text-primary-container shrink-0 mt-1"
           aria-hidden
         >
           <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none">
@@ -33,10 +33,10 @@ export default function PollingFinderCta() {
           </svg>
         </div>
         <div>
-          <span className="text-label-caps text-primary uppercase">
+          <span className="text-label-caps text-primary-container uppercase">
             Instant delimitation
           </span>
-          <h3 className="font-landing-display text-headline-md text-text-primary mt-1 font-bold">
+          <h3 className="font-landing-display text-headline-md text-text-primary-container mt-1 font-bold">
             Need to verify your polling station for 2027?
           </h3>
           <p className="text-body-md text-text-secondary max-w-xl mt-1">
@@ -52,7 +52,7 @@ export default function PollingFinderCta() {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && locate()}
           placeholder="Polling unit code…"
-          className="bg-surface-card border border-border-subtle rounded-xl px-4 py-3 text-body-md text-text-primary placeholder:text-slate-400 w-full md:w-64 focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container focus:outline-none"
+          className="bg-surface-card border border-border-subtle rounded-xl px-4 py-3 text-body-md text-text-primary-container placeholder:text-slate-400 w-full md:w-64 focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container focus:outline-none"
         />
         <button
           type="button"

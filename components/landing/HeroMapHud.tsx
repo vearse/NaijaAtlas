@@ -122,7 +122,7 @@ export default function HeroMapHud() {
 
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 w-[90%] px-4 py-2 rounded-xl bg-surface-card/95 border border-border-subtle backdrop-blur-md flex items-center justify-between text-label-caps text-text-secondary shadow-sm">
         <span>GRID: WGS84</span>
-        <span className="text-primary font-bold flex items-center gap-1">
+        <span className="text-primary-container font-bold flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-primary-container" />
           36 STATES + FCT LIVE
         </span>

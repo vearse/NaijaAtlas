@@ -188,7 +188,7 @@ export default function StateSenatorialDistrictMap({
               d={l.d}
               fill={
                 inHoverGroup
-                  ? "#008751"
+                  ? "#007345"
                   : inHighlightGroup
                     ? l.fill
                     : l.fill

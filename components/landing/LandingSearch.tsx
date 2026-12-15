@@ -76,7 +76,7 @@ export default function LandingSearch({
   return (
     <div className="relative w-full max-w-xl">
       <form
-        className={`relative flex items-center w-full rounded-full bg-surface-card border border-border-subtle shadow-sm focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20 transition-all ${
+        className={`relative flex items-center w-full rounded-full bg-surface-card border border-border-strong/40 shadow-sm focus-within:border-border-focus focus-within:ring-2 focus-within:ring-border-focus/20 transition-all ${
           inSpotlight ? "ring-2 ring-primary-container/30" : ""
         }`}
         onSubmit={(e) => {
@@ -94,18 +94,18 @@ export default function LandingSearch({
           onChange={(e) => search(e.target.value)}
           onFocus={() => query && search(query)}
           placeholder="Search a state, LGA, festival, or candidate…"
-          className="w-full bg-transparent border-0 py-3.5 px-3 text-body-md text-text-primary placeholder:text-slate-400 focus:ring-0 focus:outline-none"
+          className="w-full bg-transparent border-0 py-3.5 px-3 text-body-md text-text-primary-container placeholder:text-text-muted focus:ring-0 focus:outline-none"
           aria-label="Search Nigeria"
           autoComplete="off"
         />
         <div className="mr-2 flex items-center gap-2">
-          <kbd className="hidden sm:inline-block px-2.5 py-1 text-[11px] text-text-muted bg-slate-100 border border-border-subtle rounded-md shadow-inner">
+          <kbd className="hidden sm:inline-block px-2.5 py-1 text-[11px] text-text-muted bg-surface-base border border-border-subtle rounded-md">
             ⌘K
           </kbd>
           <button
             type="submit"
             aria-label="Open the full atlas"
-            className="bg-primary-container hover:bg-primary text-white p-2.5 rounded-full flex items-center justify-center transition-colors shadow-sm active:scale-95"
+            className="bg-primary-container hover:bg-primary-hover active:bg-primary-pressed text-white p-2.5 rounded-full flex items-center justify-center transition-colors shadow-sm active:scale-95"
           >
             <IconArrow className="w-[18px] h-[18px]" />
           </button>
@@ -121,7 +121,7 @@ export default function LandingSearch({
             <li key={`${entry.level}-${entry.id}`}>
               <button
                 type="button"
-                className="w-full text-left px-4 py-2.5 hover:bg-slate-50 text-body-sm text-text-primary border-b border-slate-100 last:border-0"
+                className="w-full text-left px-4 py-2.5 hover:bg-slate-50 text-body-sm text-text-primary-container border-b border-slate-100 last:border-0"
                 onMouseDown={() => pick(entry)}
               >
                 <span className="font-medium">{entry.name}</span>

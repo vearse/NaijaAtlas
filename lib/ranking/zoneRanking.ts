@@ -32,7 +32,7 @@ function zoneAggregateValue(
   return rows.reduce((n, r) => n + r.value, 0) / rows.length;
 }
 
-const ZONE_ACCENT = "#008751";
+const ZONE_ACCENT = "#007345";
 
 export function buildRankingZoneBoard(
   bundle: CompareBundle,

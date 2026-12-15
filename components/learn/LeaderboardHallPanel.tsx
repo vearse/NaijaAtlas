@@ -163,7 +163,7 @@ export default function LeaderboardHallPanel({
           <div className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-3 shadow-sm">
             <svg viewBox={NIGERIA_VIEW_BOX} className="h-16 w-16" aria-hidden>
               {NIGERIA_STATE_PATHS.map((path) => (
-                <path key={path.key} d={path.d} fill="#008751" />
+                <path key={path.key} d={path.d} fill="#007345" />
               ))}
             </svg>
             <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">

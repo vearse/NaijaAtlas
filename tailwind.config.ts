@@ -9,7 +9,7 @@ const config: Config = {
     extend: {
       colors: {
         ng: {
-          green: "#008751",
+          green: "#007345",
           gold: "#f59e0b",
         },
         background: "#101412",
@@ -28,8 +28,10 @@ const config: Config = {
         "outline-variant": "#3e4a41",
         primary: "#70db9d",
         "on-primary": "#00391f",
-        "primary-container": "#008751",
-        "on-primary-container": "#fdfff9",
+        "primary-container": "#007345",
+        "primary-hover": "#005C37",
+        "primary-pressed": "#00452A",
+        "on-primary-container": "#FDFDFD",
         "primary-fixed": "#8df8b7",
         "inverse-primary": "#006d40",
         secondary: "#95d3ba",
@@ -43,16 +45,21 @@ const config: Config = {
 
         /* Light section-hub palette (NaijaAtlas light mode).
            Section hubs are light-only; `primary` stays the dark-surface
-           token, `primary-container` is the light-mode green fill. */
-        "primary-tint-soft": "#d1fae5",
-        "primary-tint-light": "#ecfdf5",
+           token, `primary-container` is the light-mode green fill (NDS). */
+        "primary-tint-soft": "#E6F5EE",
+        "primary-tint-light": "#F4FAF7",
         "primary-fixed-dim": "#70db9d",
-        "surface-card": "#ffffff",
-        "surface-base": "#fafaf9",
-        "surface-canvas": "#f8fafc",
-        "border-subtle": "#e2e8f0",
-        "text-primary": "#0c0a09",
-        "text-muted": "#64748b",
+        "surface-card": "#FDFDFD",
+        "surface-base": "#FAFAFA",
+        "surface-canvas": "#FDFDFD",
+        "border-subtle": "#EBEBEB",
+        "border-default": "#D1D1D1",
+        "border-strong": "#7B7B7B",
+        "border-focus": "#008751",
+        "text-primary": "#171717",
+        "text-secondary": "#5C5C5C",
+        "text-muted": "#5C5C5C",
+        "text-disabled": "#A3A3A3",
         "metric-teal": "#0d9488",
         "metric-teal-tint": "#f0fdfa",
         "heritage-amber": "#d97706",

@@ -41,7 +41,7 @@ export default function HubSection({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div className="max-w-2xl">
               {eyebrow && (
-                <p className="text-label-caps uppercase text-primary mb-2">
+                <p className="text-label-caps uppercase text-primary-container mb-2">
                   {eyebrow}
                 </p>
               )}
@@ -52,7 +52,7 @@ export default function HubSection({
                   </span>
                 )}
                 {title && (
-                  <h2 className="font-landing-display text-headline-xl text-text-primary tracking-tight">
+                  <h2 className="font-landing-display text-headline-xl text-text-primary-container tracking-tight">
                     {title}
                   </h2>
                 )}

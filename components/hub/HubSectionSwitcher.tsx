@@ -33,9 +33,9 @@ const TONE_PILL: Record<HubSwitcherItem["tone"], string> = {
   sky: "bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100",
   amber:
     "bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100",
-  slate: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200",
+  slate: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-primary-tint-soft",
   neutral:
-    "text-text-secondary hover:text-text-primary hover:bg-slate-100 border-transparent",
+    "text-text-secondary hover:text-text-primary-container hover:bg-primary-tint-soft border-transparent",
 };
 
 export default function HubSectionSwitcher({
@@ -110,13 +110,13 @@ export default function HubSectionSwitcher({
                     variant === "segmented"
                       ? `whitespace-nowrap rounded-full px-3.5 py-1 text-body-sm font-body-sm transition-all ${
                           active
-                            ? "bg-surface-card text-primary font-semibold shadow-sm"
-                            : "text-text-secondary hover:text-text-primary"
+                            ? "bg-surface-card text-primary-container font-semibold shadow-sm"
+                            : "text-text-secondary hover:text-text-primary-container"
                         }`
                       : `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 font-label-md text-label-md transition-colors ${
                           active
                             ? item.tone === "neutral"
-                              ? "border-border-subtle bg-slate-100 font-semibold text-text-primary shadow-xs"
+                              ? "border-border-subtle bg-slate-100 font-semibold text-text-primary-container shadow-xs"
                               : TONE_PILL[item.tone]
                             : TONE_PILL[item.tone]
                         } ${active ? "shadow-xs" : ""}`

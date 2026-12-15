@@ -50,7 +50,7 @@ export default function SecurityLookup({
   const [activeId, setActiveId] = useState<string>("");
 
   const branch = branches.find((b) => b.meta.id === branchId) ?? branches[0];
-  const accent = branch?.group?.color ?? "#008751";
+  const accent = branch?.group?.color ?? "#007345";
   const inBranch: HubFormation[] = branch?.group?.formations ?? [];
   const formation = inBranch.find((f) => f.id === activeId) ?? inBranch[0];
   const service = services.services.find((s) => s.id === branch?.meta.id) ?? null;

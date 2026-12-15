@@ -31,7 +31,7 @@ export const siteConfig = {
     "Nigerian cities map",
     "West Africa geography",
   ],
-  themeColor: "#008751",
+  themeColor: "#007345",
   backgroundColor: "#eef2f6",
 } as const;
 

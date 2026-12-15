@@ -101,17 +101,17 @@ export default function LandingHero({
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div className="lg:col-span-6 flex flex-col space-y-6">
         <motion.div
-          className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 w-fit backdrop-blur-md"
+          className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-primary-tint-soft border border-primary-container/15 w-fit"
           {...fade(0)}
         >
-          <span className="w-2 h-2 rounded-full bg-primary-container landing-pulse-radar" />
-          <span className="text-label-caps text-emerald-800 uppercase font-semibold">
+          <span className="w-2 h-2 rounded-full bg-primary-container landing-pulse-radar" aria-hidden />
+          <span className="text-label-caps text-primary-container uppercase font-semibold">
             Nigeria in high resolution
           </span>
         </motion.div>
 
         <motion.h1
-          className="min-h-[7.5rem] font-landing-display text-display-hero-mobile text-text-primary leading-[1.08] tracking-tight md:min-h-[10rem] md:text-display-hero"
+          className="min-h-[7.5rem] font-landing-display text-display-hero-mobile text-text-primary-container leading-[1.08] tracking-tight md:min-h-[10rem] md:text-display-hero"
           {...fade(0.05)}
         >
           <AnimatePresence mode="wait">
@@ -126,7 +126,7 @@ export default function LandingHero({
               <span className="block">{HEADLINES[line].lead}</span>
               <Link
                 href={HEADLINES[line].href}
-                className="block text-primary-container hover:underline"
+                className="block text-primary-container hover:text-primary-hover underline decoration-primary-container/30 underline-offset-4"
               >
                 {HEADLINES[line].accent}
               </Link>
@@ -152,12 +152,12 @@ export default function LandingHero({
           className="flex flex-wrap items-center gap-2 text-label-md text-text-secondary pt-1"
           {...fade(0.2)}
         >
-          <span className="text-body-sm text-slate-400">Popular:</span>
+          <span className="text-body-sm text-text-muted">Popular:</span>
           {QUICK_FILTERS.map((f) => (
             <a
               key={f.label}
               href={f.href}
-              className="px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-border-subtle text-slate-700 transition-colors"
+              className="px-3 py-1 rounded-full bg-surface-base hover:bg-primary-tint-soft border border-border-subtle hover:border-primary-container/30 text-text-secondary hover:text-primary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus"
             >
               {f.label}
             </a>
@@ -206,8 +206,8 @@ export default function LandingHero({
                 setSlide(i);
                 touch();
               }}
-              className={`h-2 rounded-full transition-all ${
-                slide === i ? "w-6 bg-primary-container" : "w-2 bg-slate-300 hover:bg-slate-400"
+              className={`h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-2 ${
+                slide === i ? "w-6 bg-primary-container" : "w-2 bg-border-default hover:bg-border-strong"
               }`}
             />
           ))}

@@ -8,7 +8,7 @@ export default function SponsorsBand() {
       </p>
       <h2
         id="sponsors-title"
-        className="font-landing-display text-headline-lg text-text-primary mt-1 text-center md:text-left"
+        className="font-landing-display text-headline-lg text-text-primary-container mt-1 text-center md:text-left"
       >
         The partners keeping NaijaAtlas free
       </h2>
